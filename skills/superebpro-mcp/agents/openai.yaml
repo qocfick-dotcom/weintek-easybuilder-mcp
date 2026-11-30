@@ -1,0 +1,6 @@
+interface:
+  display_name: "SuperEBPro HMI"
+  short_description: "生成、改版和验证威纶通原生 HMI，保留现有变量绑定与操作行为"
+  default_prompt: "使用 $superebpro-mcp 检查工程并完成原生 HMI 画面改版和离线验证。"
+policy:
+  allow_implicit_invocation: true

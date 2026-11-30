@@ -1,0 +1,481 @@
+{
+  "source": "Public synthetic native captures and local adapter codecs; evidence metadata removed",
+  "files": [
+    {
+      "path": "native_tools/native_mfc.py",
+      "sha256": "788c7f603357c3833edbab66a99bfed3c74db162c4fcaa10d4c88e60b203c72c"
+    },
+    {
+      "path": "native_tools/native_page.py",
+      "sha256": "1b5f69edfed9ff2fca3262bc74ac8785a2cc06686daa3d174c327684e3987e09"
+    },
+    {
+      "path": "native_tools/native_rectangles.py",
+      "sha256": "a0a0eecf1264b23d285b84f6985e39b2cbd57291bc700fe24179eb51b29aa3db"
+    },
+    {
+      "path": "native_tools/style_fk_states.py",
+      "sha256": "626593405287e224f0d1d48563ca54bbc84af4fe93ce611ab54c1dc03f8fb9e5"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/ack_probe.bin",
+      "sha256": "0900ddaa748e9c8736ac999af9c4fb6ff1fc1efae4eb60f46cc07ac589499ebc"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/ack_probe.bin.json",
+      "sha256": "7b398d54de0768c5845e68b606a0dad8c92d8c08f520dd328091ac8067f54728"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bit_probe.bin",
+      "sha256": "02e33586bd4e560109f66657626d779ca74a0579d61eb80e2e629468339392c1"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bit_probe.bin.json",
+      "sha256": "aa51313f06d71cc42e8c99c7e0043784c4b3d4c5ada5163ea9da14e39247af21"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitlamp1500.bin",
+      "sha256": "783f7c2eed48814809ee1864c60f25e5f26c5a1bbf3a00b7adaf09affcf23a9d"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitlamp1500.bin.json",
+      "sha256": "2a77014950d1ce45ed04951227a3e25be4b8dd3a28186adf485391d64097b088"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_momentary1500.bin",
+      "sha256": "1896afb0761b4dded17f7067478a07e364901f6436543089f0c63c6394f29bdc"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_momentary1500.bin.json",
+      "sha256": "eeecaae6562317bb5253e6af7ad87f271f28e4d86175bd9917aaf9337fc8c0b0"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_off1500.bin",
+      "sha256": "50cf3c8ae9eb57331b1798501312b1000460e30d4496ea93188d62a502473b02"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_off1500.bin.json",
+      "sha256": "241d6857e182772f9c9bd109ff1affec705c978b00534f0859fae0eb947b92d5"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_off_moved.bin",
+      "sha256": "af31582cbb1b1a2b16fbe752196a8b9a06e05b3ea78030d37c09a092c194c57d"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_off_moved.bin.json",
+      "sha256": "6b9084243e832972dea608fef8cb656d3db4de6d77010d34b2efd6bc84d11fdc"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_on1500.bin",
+      "sha256": "34b528c10099cd7e91120bf358034664ffb84a9479e2cc4ac660a7e4b4906f2a"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_on1500.bin.json",
+      "sha256": "4ee584ed584a7ef091163778c35d219ab8c88ffe43c2aaec89f3a509ea2ad2a5"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_toggle1500.bin",
+      "sha256": "7299a8a4ece48e0f9355b42919ff53dbc6dcffca990d0752ee065947f44509b0"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/bitswitch_toggle1500.bin.json",
+      "sha256": "6dcb02ed15dc3065e0d000b9c7459125a4ae602c4982060d14376420c736bada"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/eventdisplay1510.bin",
+      "sha256": "2ea6252090cf791472fd716ece77cf1a8dd06d7ab4fbf419d4b5638a3465be1e"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/eventdisplay1510.bin.json",
+      "sha256": "6d418fceaa180e52f93f1d1f2945399ecf4d971f17a20ae18ca22b23a4a94b06"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/float_input1280.bin",
+      "sha256": "75981b5a450689df2523fc61ace3babd05f0e6fed2ca1e7846a0351147d30ff7"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/float_input1280.bin.json",
+      "sha256": "50f0d1768c00be0fe92abf7de93f0156221b7c209c45b193ed839ad1d783e1c3"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/float_input_base.bin",
+      "sha256": "38eb192ce1749d1421c9bc2d6bc04cf53f8185dd0b75107112d98516840a9916"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/float_input_base.bin.json",
+      "sha256": "54a385d054d0afbc2d7c5628a6936a67a87e28777d16e2d9d474283739c7cedf"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_label_moved.bin",
+      "sha256": "4d6befefba77dade3e3c41e28d64711ee4d93530687cec633f030bce1ea822b9"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_label_moved.bin.json",
+      "sha256": "936c20f90327165bd63479dcc370fa7c1c5d094bfdf0451ab4b9ba66b4bb1004"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_moved.bin",
+      "sha256": "7153208905e3503cb170950c35530aadbc2f32eb0a7ea61a996fd11e0027abc5"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_moved.bin.json",
+      "sha256": "f8e406c2a26d1fbbc28acc4e8be1fbd665b969d648a8356b379104106af0a58e"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_previous_release.bin",
+      "sha256": "702529f68ccd749120cfc998df1855852f6bff0f140b4cc7299ab897e7ebd919"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_previous_release.bin.json",
+      "sha256": "c6d9bff04595be81571a642f9663c74e76a9bf9cd20be45abd9a680fb9a3ceff"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to12.bin",
+      "sha256": "a352cff6cbfb0101f9fc15458ae4da7e39eb8bbf2f580bf9848f58042bfb8c5c"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to12.bin.json",
+      "sha256": "b8ff6c74297f0b31e0c5810a98d3b80981cdc81fc98790d82bba1bb652fa1766"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to13.bin",
+      "sha256": "ae82237a6f3a8d0699062d63ae17e6068e86a8515cbe954c9fa9a37ebf34bc24"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to13.bin.json",
+      "sha256": "4c3c83ca3cef62b331c969c0aa6bc1e104f544d3b1f23f2501b181282b589307"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to13_release.bin",
+      "sha256": "70937d86c73b2c970a9f6d6cf886dc4a8c77922a096c2eb8a905e268f1ced27f"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/functionkey_to13_release.bin.json",
+      "sha256": "a66c531043d6ba53f614973a37385f4c7c160039ad9aa4dbf98db4c31ac48a3f"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/native_functionkey_payload.py",
+      "sha256": "6f377198ef27b571df3b44aa2b279c6ae3e2832721c6dbde71abfb801786bb4a"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/navigation_probe.bin",
+      "sha256": "05e66fe444e478ed1d4da75147928e35828d5ba6ccf84bbb35e5273993e75bc3"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/navigation_probe.bin.json",
+      "sha256": "d158501ab65c28c6e76f8d66ddab594241c7fc3c541b2dbe03676e6942915deb"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/overview_to10.bin",
+      "sha256": "08eff7c50b21fd57977c78ab1be23a4a1f8a3fcf78d206d7512214fc1bed4cad"
+    },
+    {
+      "path": "pro_full_hmi_learning_20261126/overview_to10.bin.json",
+      "sha256": "e9cfe358d12793122968f801db647e3a2a6a902713cbcc82a09e09466d7a89e0"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_button_overlay_payload.py",
+      "sha256": "84404577c403ca8574fae13b5b617eaee4ea1a9097d0bd832488899095894372"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_button_payload.py",
+      "sha256": "3f93009d76bd2b0629a131192712371584b2c24a04654b7d7de0d31b53d42714"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_cycle_payload.py",
+      "sha256": "0e56823ef740f3920ebd4f3c192c35da34254dd3e5b4abbb30c55f43544499d0"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_input_payload.py",
+      "sha256": "faf676a233e10f4bf90b9b9402a41cb28e1469aaf6d1394f94c2477f33d8e3d9"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_numeric_payload.py",
+      "sha256": "bd7571b1b5e694612b5ebdc7e40ae97ebd03bc4506aba19ab38005a6dd17f271"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_step_payload.py",
+      "sha256": "c99575c3a7e3ce5294c958aa54e6bbb4b28aa79c87549721994d8c40177ab7ee"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_text_metrics.py",
+      "sha256": "6af667732a5ac1bb7e0244489f707a3273337244441f43ca9d5c51f0a5b78220"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_text_payload.py",
+      "sha256": "fc9e9ae5387fa82963dffcb93744b55335a22d10122e98dc407de37967e340cb"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_wordlamp_payload.py",
+      "sha256": "7b9cc5bf794e440a3f1c039590b3c3ad71d07daa08f009a4aa03306008624836"
+    },
+    {
+      "path": "pro_native_overview_20261126/native_wordlamp_variant_payload.py",
+      "sha256": "0c3be6a68fdfc9aaddebb975ac969a58cb27528a9fa6a543e12d67a7d99fa829"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_float_one_decimal_17.bin",
+      "sha256": "69d78a2b7a6f2fbab5195ebc72a66a3858dbf3282d12960d658cfe8c0ecbf853"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_float_one_decimal_17.bin.json",
+      "sha256": "f368ee58277c26b1e2adbd09442abff24ce70c690fb4602d3ed7545083440830"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_lw1200_13.bin",
+      "sha256": "fbfbe27e7c614676de3cb358bbc0e07c8d65c5efd20cea5066a36a6c6533d38c"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_lw1200_13.bin.json",
+      "sha256": "f8cc0dc9da8847cce954bd5c72f30984acbfb1b81f21cc9a0c6e000ffbb30762"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_lw1202_15.bin",
+      "sha256": "5d1ad72d29de0f14154afb7534956273a2a86459ee500c99c3fe8c7e58aeb5ac"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_lw1202_15.bin.json",
+      "sha256": "33c16198e6b419b24a8b4d059a2f1c15d60757adbae2383f766d866f00f1e4c8"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_moved_14.bin",
+      "sha256": "ee285793f80132c3bcdf50537b74a5002e15fe15350de80ee1156b9a82ffa5eb"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_input_moved_14.bin.json",
+      "sha256": "f8ac80d36ec8f04e462f37e8d1afc6954d92c64c5e452237c3b8560a5522bb3f"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_lw1200_11.bin",
+      "sha256": "dc19423686f7a9369d26f7c3b7ec2246e1d12c1fb3eeefb2784bee5cbe0ba814"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_lw1200_11.bin.json",
+      "sha256": "56531692934b4f41b26f07f067d14fb12d2eb5913b05126b443268c734b1527d"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_moved_10.bin",
+      "sha256": "fc07cb344c057dd8e701692fbfc35043e8646cf8ddd518190928c7f84ffb4d6c"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_moved_10.bin.json",
+      "sha256": "1e37544bd15643fd5acf454de7b51b7e6a3f79ee1618e34f16e5d01d20e8d08a"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_size20_12.bin",
+      "sha256": "9c5aa55dd7433bdf7e6c0d301fd013e889b60aa4bb4833a004cad03979c89d63"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_size20_12.bin.json",
+      "sha256": "4c9cdeee099ea18914ded2c3fda97067ceb2498ff0d37c58803e9bb55afa0352"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_step_small_16.bin",
+      "sha256": "73634e76a8681ef2efd177a56ec98782c757a2eeb56472bcd62742bc5a0bbefd"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_step_small_16.bin.json",
+      "sha256": "38d39482e3fd063126512f58df0afafa83369233b1e38185795e19f86a0e5226"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_uint32_lw1000_09.bin",
+      "sha256": "39e1af5caf7c11020d7946427a5ea07249f340ccd4dc4691cd943193d322314b"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/numeric_uint32_lw1000_09.bin.json",
+      "sha256": "60c9071b023b9cf215becb721d5201682b7c74d22cae5f7adc6ef0afdb9dc1f3"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_baseline_01.bin",
+      "sha256": "1664440a6f067dfa1a6e0d871ee9bfd58d6253c98b22c30d70f0321f904c1f1a"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_baseline_01.bin.json",
+      "sha256": "cf5c0d6f72460c52216bbbf28ce14d82d0b23cdce070d4cae621857c4a3fa074"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_border_neutral_03.bin",
+      "sha256": "72620451f77675bac9449f97db4c1865b717e48add2b05de6a52407728a83399"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_border_neutral_03.bin.json",
+      "sha256": "f60d77cbffbf772a919fe249f91c7a1f7f127f20e1bd20c514cacc1efa024084"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_fill_blue_02.bin",
+      "sha256": "038a95b32b551e92110e5866577079a2f0a4b472a1e4043f4004efb550bd1b01"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/rect_fill_blue_02.bin.json",
+      "sha256": "db647598834ad2fd529eb3f9c6d40825e7993b8cf6596040744b5dd8c8600ee1"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_baseline_24_04.bin",
+      "sha256": "6ed80e66a4ba1b43c51b4574cfb8c4b5e26daed7b66dcc7a5201010fe359b2cf"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_baseline_24_04.bin.json",
+      "sha256": "f107537eda20feffb410f9eabee81c7756fb5e299bd444436ceb09ea429a2515"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_bold14_06.bin",
+      "sha256": "203f3c25382a7686f6c45d2c0fe8b14ea3337e6d5ebd5e768b3e57cd9564a2ef"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_bold14_06.bin.json",
+      "sha256": "2368bfe2cace19c14613a49e4af91b43e15b87de11aafcff2e7d378d82b4c896"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_gray_bold14_07.bin",
+      "sha256": "52de4e6b22c3e174651155dda1cc2f992317517d6f9a497a285ff0f7e2f3a7d6"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_gray_bold14_07.bin.json",
+      "sha256": "07c738272850de3d388c3a49d2a32502426ddb6de2e7fcf7bf218bb7f29e639a"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_moved_08.bin",
+      "sha256": "2e05316ba9cb1606d9fe009d33980490e2bbe2b50a804fff1ff540cc91de7e17"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_moved_08.bin.json",
+      "sha256": "7bdd48cdfec122e435c03055928946cfeae4b16679cd690eb35d4bc0b6cf37f6"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_size14_05.bin",
+      "sha256": "fa28d46c5cfadb9719a1e0cbb241d5db4b27694c341ad8916d525d28ee666fd9"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/text_size14_05.bin.json",
+      "sha256": "ee4dfebc6122f681a23267a21156cac23a8d62fabcf603debf63ee336bb6c15f"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/wordlamp_four_modes_18.bin",
+      "sha256": "0ec8cd6eb9d9516590e5b5ce328a532b3bfd4d0e922da6c29ffefa9006c71467"
+    },
+    {
+      "path": "pro_native_overview_20261126/samples/wordlamp_four_modes_18.bin.json",
+      "sha256": "bb50e0a76ac6ef31f9c966a7c04f8c2583de96898336a3f1de99f30be9d0b4f1"
+    },
+    {
+      "path": "pro_native_probe_20261126/batch_six.bin",
+      "sha256": "598771b5c7ca73effd5aa25426f6c8c39e0a9ea0afeafc6816ef0b4b7f3153fa"
+    },
+    {
+      "path": "pro_native_probe_20261126/batch_six.bin.json",
+      "sha256": "820b7db7d06a29c785e0bb094cc79bde1f79139086d326a835248956d770dd59"
+    },
+    {
+      "path": "pro_native_probe_20261126/button_lw100_42.bin",
+      "sha256": "dbfaf9874b4158f2c016bea4e387695b8a59aa012303f005b76ee910157b88fb"
+    },
+    {
+      "path": "pro_native_probe_20261126/button_lw100_42.bin.json",
+      "sha256": "e4235f6dcbbd991f22c1e0f7f83af5f32ffde56429a5f4b964832ad85bfba689"
+    },
+    {
+      "path": "pro_native_probe_20261126/button_ui_moved.bin",
+      "sha256": "dbb89cddc795250001d1cf5ac1269b16533d60b1eb9bce3260eaeed8b2da2ab4"
+    },
+    {
+      "path": "pro_native_probe_20261126/button_ui_moved.bin.json",
+      "sha256": "03c6c3db0111c474e88d2b85fba801ee22b707eeaf6277583a6801a43e73bdff"
+    },
+    {
+      "path": "pro_native_probe_20261126/numeric_lw100.bin",
+      "sha256": "2ee98eea4223dca184c304b042184da94010d3f8ddf525cd1f8d6c92bbd31769"
+    },
+    {
+      "path": "pro_native_probe_20261126/numeric_lw100.bin.json",
+      "sha256": "88f8fba88994da72594ea1b23481e1a6daf9d345eecb5d8ded72809f1d863a42"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_button.bin",
+      "sha256": "8573a24972c863d1e8d39e10c38df4553ee846dafe2e3293ed81bef0c83e8902"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_button.bin.json",
+      "sha256": "772e86fbbe5378ac801cde5ef683d1312609ee1d36390fc9266593c59ed9331c"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_numeric.bin",
+      "sha256": "e49ada500f04a1542f5e055797ce443e46b120291f709438db548ea93cc85a74"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_numeric.bin.json",
+      "sha256": "83a7c57c78d816df8d5590fe1011105140c89d8e6dfe4557528f949fa02b2e60"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_text.bin",
+      "sha256": "4aacca69f0994d3c339044e9036cbfb889a835d0bcdca5fb957ce72b6a87e11e"
+    },
+    {
+      "path": "pro_native_probe_20261126/patched_text.bin.json",
+      "sha256": "4239f21bef74a7de0b7e1aab05a56bc0f5b51073e6054b6af1a5ab19c029c20a"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_599_106_799_206.bin",
+      "sha256": "878c04aa9dac689da3f99621e9e5b6551959261e9a77e07dfb01e6e58111d01b"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_599_106_799_206.bin.json",
+      "sha256": "ea05cbfc795e26bef77440e52f34a0060befcb7ccac2fadf410b0a378c2e6186"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_600_106_800_206.bin",
+      "sha256": "4e29a61e3114c5eeb72364393175d74a3108f57a76b20f945285d2b7c88da053"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_600_106_800_206.bin.json",
+      "sha256": "3db37894810b83e94d6d30efe686e7c2dd67392350203c970f9ed362d82e6656"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_600_107_800_207.bin",
+      "sha256": "c2c3628ae20d3ce08b4240f0ec274ea9e725003df243db7b6615c4e73d866963"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_600_107_800_207.bin.json",
+      "sha256": "bb0cf1a3b2b0b573a56052f688a3dd97607987a94273875bf4a086eaaf960de8"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_patched_80_80_380_160.bin",
+      "sha256": "f6f2e87589b592665a3a03010b148700042aac746234111160f3b4ad4323e2c3"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_patched_80_80_380_160.bin.json",
+      "sha256": "e2cf1f77f887d5b7aa3de559c066ce56fe2e71fe7483990fbab0f89e814deaf7"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_three.bin",
+      "sha256": "ac7098adfdad7376e50ac65f50d7d6660741b10b47bf49d9d16e30d1826a5d9f"
+    },
+    {
+      "path": "pro_native_probe_20261126/rect_three.bin.json",
+      "sha256": "4f410bec9d2617adc4ccc126446940b3ab1dfe42ebdbb8eed5eef0dac1af9d95"
+    },
+    {
+      "path": "pro_native_probe_20261126/text_chinese.bin",
+      "sha256": "e293c677d38c7c74cef37a3cf0a0f9059c1de8b8b02fe8335d34a9798ea6ea2b"
+    },
+    {
+      "path": "pro_native_probe_20261126/text_chinese.bin.json",
+      "sha256": "117edf84fe851359f402a619893a13ecc6f4700444b7a80189e1dfbe540b8b4c"
+    },
+    {
+      "path": "pro_uia_learning_20261127/adapter.py",
+      "sha256": "2c0fba94e20247dd4349c4bdee856b75eb9efe45187c0ec4604ce3ce1a54b9f1"
+    },
+    {
+      "path": "pro_uia_learning_20261127/context_commands.json",
+      "sha256": "1ba8e9a4b8d604cea8d19a8a4a547d50bc5abcfdcbefd1eafdd220884ee2836c"
+    },
+    {
+      "path": "pro_uia_learning_20261127/native_fields.py",
+      "sha256": "4d4253470e9583751e58c92673ffcaee37c1f55a6a6dff91de5b3d99e54e695f"
+    },
+    {
+      "path": "pro_uia_learning_20261127/official_help_command_evidence.json",
+      "sha256": "00e70ff3425bbe9f0ff092ca17a7122ba23e8f200e293ef2aaec672845e1ed57"
+    }
+  ]
+}

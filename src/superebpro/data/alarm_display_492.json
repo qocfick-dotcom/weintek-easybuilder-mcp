@@ -1,0 +1,33 @@
+{
+  "schema": "superebpro.sample_profile.v1",
+  "sha256": "0c694e0ab551bcd92bd91ccdb83261b9d2aea6c8b19be69268c8217f07c2a8ac",
+  "bytes": 1199,
+  "prefix_bytes": 716,
+  "base_bytes": 482,
+  "trailer": "00",
+  "archive_version": 492,
+  "ebpro_version": "6.10.02.284s",
+  "source": "Official alarm properties > Sort > Message displayed characters changed from 0 to 50, UIA readback and native capture, 2026-11-30; record5",
+  "source_packet_sha256": "536fac9146e984883bb95c2b1717e38917962ee8770f264f0710d131136f4f5a",
+  "default_rect": [
+    83,
+    182,
+    1003,
+    412
+  ],
+  "scope": "Default date/time/message columns; fixed internal column configuration and font; decoded base rectangle/colors may change",
+  "supersedes_sha256": "c21fa0d9031106887979e65e862c3fcfa5dbe68b9f411f90b5650e8ce29bf832",
+  "message_characters": {
+    "field": "CBaseObjectData.state_labels[6].charset_aux",
+    "body_offset": 1033,
+    "width_bytes": 1,
+    "before": 0,
+    "after": 50,
+    "allowed_range": [
+      1,
+      255
+    ],
+    "reason": "Zero fails official compiler; message and category columns require positive displayed character count"
+  },
+  "qualification_status": "Official full-font compile: zero errors, one Arial font notice; offline LB110 alarm shown and cleared"
+}

@@ -1,0 +1,12 @@
+{
+  "canvas":[1024,600],
+  "batches":[
+    {"type":"rectangle","items":[{"id":"card","bbox":[24,24,500,180],"fill":"#EDF0F1","border":"#E0E6E7"}]},
+    {"type":"text","items":[{"text":"原生画面验证","font_name":"微软雅黑 Bold","pro_size":14,"x":40,"y":40,"color":"#23343A"}]},
+    {"type":"numeric","items":[{"address":"1200","pro_size":20,"x":40,"y":100,"color":"#213344"}]},
+    {"type":"input","items":[{"address":"1200","x":40,"y":200}]},
+    {"type":"step","items":[{"address":"1220","x":40,"y":300}]},
+    {"type":"cycle","items":[{"address":"1280","x":40,"y":400}]},
+    {"type":"functionkey","items":[{"x":700,"y":520,"width":128,"height":60,"text":"返回","target":10,"previous":true}]}
+  ]
+}

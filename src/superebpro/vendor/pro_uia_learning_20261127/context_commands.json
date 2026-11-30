@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "position": 0,
+      "text": "剪切",
+      "command": 57635,
+      "state": 0
+    },
+    {
+      "position": 1,
+      "text": "复制",
+      "command": 57634,
+      "state": 0
+    },
+    {
+      "position": 2,
+      "text": "多重复制",
+      "command": 26229,
+      "state": 0
+    },
+    {
+      "position": 3,
+      "text": "粘贴",
+      "command": 57637,
+      "state": 0
+    },
+    {
+      "position": 4,
+      "text": "删除",
+      "command": 26223,
+      "state": 0
+    },
+    {
+      "position": 5,
+      "text": "群组",
+      "command": 26217,
+      "state": 1
+    },
+    {
+      "position": 6,
+      "text": "取消组合",
+      "command": 26218,
+      "state": 1
+    },
+    {
+      "position": 7,
+      "text": "图钉",
+      "command": 1779,
+      "state": 0
+    },
+    {
+      "position": 8,
+      "text": "取消图钉",
+      "command": 1782,
+      "state": 1
+    },
+    {
+      "position": 9,
+      "text": "转换至复合式多功能按钮",
+      "command": 26219,
+      "state": 1
+    },
+    {
+      "position": 10,
+      "text": "寻找/替换地址",
+      "command": 29135,
+      "state": 0
+    },
+    {
+      "position": 11,
+      "text": "新增到文字标签库",
+      "command": 33473,
+      "state": 1
+    },
+    {
+      "position": 12,
+      "text": "",
+      "command": 0,
+      "state": 2051
+    },
+    {
+      "position": 13,
+      "text": "属性",
+      "command": 26222,
+      "state": 0
+    },
+    {
+      "position": 14,
+      "text": "安全设置",
+      "command": 33436,
+      "state": 0
+    },
+    {
+      "position": 15,
+      "text": "切换到目标窗口",
+      "command": 26231,
+      "state": 1
+    },
+    {
+      "position": 16,
+      "text": "呼叫所选择的向量图库/图片库\tCtrl + G",
+      "command": 33435,
+      "state": 0
+    },
+    {
+      "position": 17,
+      "text": "",
+      "command": 0,
+      "state": 2051
+    },
+    {
+      "position": 18,
+      "text": "NE_0 (LW-1280)(最下层)",
+      "command": 338,
+      "state": 8
+    }
+  ]
+}

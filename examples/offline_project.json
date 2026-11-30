@@ -1,0 +1,357 @@
+{
+  "schema": "superebpro.project.v1",
+  "project_title": "SuperEBPro Offline Demo",
+  "startup_window": 10,
+  "pages": [
+    {
+      "id": 10,
+      "mode": "replace",
+      "title": "Offline Home",
+      "background": "#EFF3F7",
+      "objects": [
+        {
+          "id": "title",
+          "type": "text",
+          "rect": [
+            40,
+            25,
+            950,
+            80
+          ],
+          "text": "离线原生工程 / HOME",
+          "font_size": 28,
+          "text_color": "#233443",
+          "bold": true
+        },
+        {
+          "id": "panel",
+          "type": "rectangle",
+          "rect": [
+            30,
+            100,
+            990,
+            530
+          ],
+          "fill_color": "#FFFFFF",
+          "border_color": "#DDE4EB"
+        },
+        {
+          "id": "value_label",
+          "type": "text",
+          "rect": [
+            60,
+            130,
+            410,
+            180
+          ],
+          "text": "数值显示 LW1000",
+          "font_size": 20
+        },
+        {
+          "id": "value",
+          "type": "numeric_display",
+          "rect": [
+            440,
+            130,
+            710,
+            180
+          ],
+          "address": "LW1000",
+          "data_format": 6,
+          "int_digits": 4,
+          "flat": true
+        },
+        {
+          "id": "set",
+          "type": "word_set",
+          "rect": [
+            60,
+            210,
+            350,
+            280
+          ],
+          "address": "LW1000",
+          "value": 42,
+          "label": "写入 42",
+          "font_size": 22,
+          "bg_color": "#137D79"
+        },
+        {
+          "id": "toggle",
+          "type": "bit_switch",
+          "rect": [
+            400,
+            210,
+            680,
+            280
+          ],
+          "address": "LB100",
+          "off_text": "启动",
+          "on_text": "停止",
+          "font_size": 22
+        },
+        {
+          "id": "lamp",
+          "type": "bit_lamp",
+          "rect": [
+            720,
+            210,
+            950,
+            280
+          ],
+          "address": "LB100",
+          "off_text": "已停止",
+          "on_text": "运行中",
+          "font_size": 20
+        },
+        {
+          "id": "params",
+          "type": "navigation",
+          "rect": [
+            60,
+            400,
+            420,
+            480
+          ],
+          "target_window": 11,
+          "label": "参数设置",
+          "font_size": 24,
+          "bg_color": "#315F8A"
+        },
+        {
+          "id": "external",
+          "type": "navigation",
+          "rect": [
+            500,
+            400,
+            950,
+            480
+          ],
+          "target_window": 12,
+          "label": "通信绑定示例",
+          "font_size": 24,
+          "bg_color": "#315F8A"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "mode": "replace",
+      "title": "Offline Parameters",
+      "background": "#EFF3F7",
+      "objects": [
+        {
+          "id": "title",
+          "type": "text",
+          "rect": [
+            40,
+            25,
+            950,
+            80
+          ],
+          "text": "参数设置",
+          "font_size": 28,
+          "text_color": "#233443",
+          "bold": true
+        },
+        {
+          "id": "input",
+          "type": "numeric_input",
+          "rect": [
+            100,
+            160,
+            450,
+            230
+          ],
+          "address": "LW1000",
+          "data_format": 6,
+          "int_digits": 4,
+          "low_limit": 0,
+          "high_limit": 9999,
+          "flat": true
+        },
+        {
+          "id": "back",
+          "type": "navigation",
+          "rect": [
+            60,
+            400,
+            420,
+            480
+          ],
+          "target_window": 10,
+          "label": "返回首页",
+          "font_size": 24,
+          "bg_color": "#315F8A"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Offline Bindings",
+      "mode": "replace",
+      "background": "#EFF3F7",
+      "objects": [
+        {
+          "id": "title",
+          "type": "text",
+          "text": "外部变量绑定 / 离线定义",
+          "rect": [
+            40,
+            25,
+            950,
+            80
+          ],
+          "font_size": 28
+        },
+        {
+          "id": "modbus_label",
+          "type": "text",
+          "text": "Modbus 4x-1",
+          "rect": [
+            40,
+            140,
+            400,
+            200
+          ],
+          "font_size": 20
+        },
+        {
+          "id": "modbus",
+          "type": "numeric_display",
+          "address": "SamplePLC:4x-1",
+          "rect": [
+            500,
+            140,
+            900,
+            200
+          ],
+          "flat": true
+        },
+        {
+          "id": "s7_label",
+          "type": "text",
+          "text": "Siemens MW-100",
+          "rect": [
+            40,
+            250,
+            400,
+            310
+          ],
+          "font_size": 20
+        },
+        {
+          "id": "s7",
+          "type": "numeric_display",
+          "address": "S7PLC:MW-100",
+          "rect": [
+            500,
+            250,
+            900,
+            310
+          ],
+          "flat": true
+        },
+        {
+          "id": "back",
+          "type": "navigation",
+          "rect": [
+            60,
+            400,
+            420,
+            480
+          ],
+          "target_window": 10,
+          "label": "返回首页",
+          "font_size": 24,
+          "bg_color": "#315F8A"
+        }
+      ]
+    }
+  ],
+  "subsystems": {
+    "ports": [
+      {
+        "name": "SamplePLC",
+        "driver": "modbus_tcp",
+        "ip": "192.0.2.10"
+      },
+      {
+        "name": "S7PLC",
+        "driver": "siemens_s7_1200_1500",
+        "ip": "192.0.2.11"
+      }
+    ],
+    "tags": [
+      {
+        "name": "ProcessValue",
+        "address": "LW1000"
+      }
+    ],
+    "labels": [
+      {
+        "name": "ProcessStates",
+        "texts": [
+          "Stopped",
+          "Running"
+        ]
+      }
+    ],
+    "alarms": [
+      {
+        "kind": "bit",
+        "address": "LB110",
+        "message": "离线测试报警",
+        "ack_address": "LB111"
+      },
+      {
+        "kind": "word",
+        "address": "LW1000",
+        "message": "数值超过80",
+        "threshold": 80
+      }
+    ],
+    "datalogs": [
+      {
+        "name": "ProcessLog",
+        "address": "LW1000",
+        "interval_sec": 1,
+        "channels": [
+          {
+            "name": "Value",
+            "type": "uint16"
+          }
+        ]
+      }
+    ],
+    "recipes": [
+      {
+        "name": "ProcessRecipe",
+        "columns": [
+          {
+            "name": "Target",
+            "type": "uint16"
+          },
+          {
+            "name": "Speed",
+            "type": "float32"
+          }
+        ],
+        "records": [
+          {
+            "Target": 100,
+            "Speed": 12.5
+          }
+        ]
+      }
+    ],
+    "macros": [
+      {
+        "name": "OfflineInit",
+        "id": 0,
+        "code": "short value = 7\nSetData(value, \"Local HMI\", LW, 1000, 1)",
+        "run_on_init": true
+      }
+    ]
+  }
+}

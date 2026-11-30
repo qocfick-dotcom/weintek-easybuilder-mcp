@@ -1,0 +1,27 @@
+# Local environments and private evidence
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+validation/
+delivery/
+.env
+.env.*
+!.env.example
+config.toml
+*.log
+*.cmtp
+*.emtp
+*.cxob
+*.exob
+*.project
+*.projectarchive
+*.inoplc_workspace/
+*.pem
+*.key
+*.pfx
+*.p12

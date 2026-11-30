@@ -1,0 +1,56 @@
+{
+  "schema": "superebpro.project.v1",
+  "changes": [
+    {
+      "window": 10,
+      "index": 1,
+      "text": "离线编辑验证 / EDITED",
+      "rect": [
+        40,
+        25,
+        970,
+        80
+      ],
+      "font_size": 26,
+      "text_color": "#315F8A"
+    },
+    {
+      "window": 10,
+      "index": 2,
+      "fill_color": "#F4FAF9"
+    }
+  ],
+  "pages": [
+    {
+      "id": 13,
+      "title": "Offline Added",
+      "mode": "replace",
+      "objects": [
+        {
+          "id": "title",
+          "type": "text",
+          "rect": [
+            40,
+            40,
+            950,
+            100
+          ],
+          "text": "离线新增页面 13",
+          "font_size": 28
+        },
+        {
+          "id": "back",
+          "type": "navigation",
+          "rect": [
+            60,
+            400,
+            420,
+            480
+          ],
+          "target_window": 10,
+          "label": "返回首页"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "superebpro.capabilities.v1",
+  "version": "0.3.0",
+  "qualified_ebpro": "6.10.02.284s (executable SHA256 pinned)",
+  "native_canvas": [
+    1024,
+    600
+  ],
+  "routes": [
+    {
+      "id": "native_clipboard",
+      "status": "implemented",
+      "historical_evidence": "NativeLearning and DemoProject 67-window UI revision; new wrapper qualification is separate"
+    },
+    {
+      "id": "native_geometry",
+      "status": "implemented",
+      "scope": "A/B/A proven coordinates only; unknown fields preserved; requires captured source files"
+    },
+    {
+      "id": "uia_win32",
+      "status": "implemented",
+      "scope": "Bound project, existing active/open windows, native messages; no Computer Use dependency"
+    },
+    {
+      "id": "cmt_javascript",
+      "status": "reference_only",
+      "scope": "Existing 14-page JS/browser work, not exposed as arbitrary resource sync"
+    },
+    {
+      "id": "direct_project_binary",
+      "status": "implemented_profiled",
+      "dependency": "optional emtp-toolkit 1.0.0 + pycryptodome 4.6.0",
+      "scope": "Lossless compatible full-project parsing, original container roundtrip, protected static edits. Template-based complete project generation and supported object/page/subsystem editing.",
+      "full_parser": "DemoProject original and premium: 72 windows, byte-exact encrypted roundtrip, native page semantic comparison; unknown internal structures remain opaque."
+    }
+  ],
+  "encoders": {
+    "rectangle": "Sampled native rectangle; bbox inclusive, #RRGGBB fill and border",
+    "text": "Single-line 1..120 BMP characters; sampled fonts, GDI exact font match",
+    "numeric": "Four-digit Local HMI LW; sampled fixed 80x40 UInt32 layout and sizes 14/20",
+    "input": "Sampled Local HMI numeric input; retained original format and limits",
+    "step": "Sampled Local HMI step display",
+    "cycle": "Sampled Local HMI float cycle display",
+    "button": "Sampled constant-write key; three/four digit Local HMI address; retained action phase",
+    "functionkey": "Sampled navigation targets 10/12/13 or previous; release phase"
+  },
+  "not_claimed": [
+    "Universal .cmtp/.emtp parsing",
+    "Universal control generation",
+    "Field PLC communication or writes",
+    "HMI download",
+    "Protected compiled-project decompilation",
+    "Complete recipe/trend/permission commissioning",
+    "New-machine native runtime qualification from historical evidence"
+  ],
+  "project_offline": {
+    "tools": [
+      "project_generate",
+      "project_edit",
+      "project_scan"
+    ],
+    "source_gate": "Full decrypted stream no-op serialization must be byte-exact",
+    "business_pages": "10..49; protected system/keypad windows preserved",
+    "widgets": [
+      "rectangle",
+      "text",
+      "numeric_display",
+      "numeric_input",
+      "word_set",
+      "bit_switch",
+      "bit_lamp",
+      "navigation",
+      "alarm_display"
+    ],
+    "subsystems": [
+      "Modbus TCP and S7-1200/1500 port declarations",
+      "Local HMI tags and labels",
+      "bit/word alarms",
+      "periodic/trigger sampling",
+      "numeric recipe database",
+      "macro source"
+    ],
+    "repair_profiles": [
+      "trigger condition type112 counted block",
+      "WTK type74 bounded appearance record",
+      "S7 driver477 counted symbol tree",
+      "CDataLog v2 qualified single-channel header",
+      "Official archive492 alarm date/time/message column profile, message_chars 1..255"
+    ],
+    "limits": [
+      "Opaque structures preserved, not editable",
+      "No live PLC or physical HMI qualification",
+      "No arbitrary project/firmware/control-type claim"
+    ]
+  }
+}

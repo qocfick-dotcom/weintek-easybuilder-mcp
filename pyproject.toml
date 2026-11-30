@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superebpro-mcp"
+version = "0.3.0"
+description = "Local EasyBuilder Pro native engineering tools for agents"
+requires-python = ">=3.13"
+dependencies = ["mcp==1.28.1", "pydantic==2.13.4", "pydantic-settings==2.14.2", "Pillow==13.0.0", "psutil==7.2.2", "pywin32==312;sys_platform=='win32'", "pywinauto==0.6.9;sys_platform=='win32'", "comtypes==1.4.17;sys_platform=='win32'"]
+
+[project.scripts]
+superebpro = "superebpro.cli:main"
+superebpro-mcp = "superebpro.server:main"
+
+[project.optional-dependencies]
+direct = ["emtp-toolkit @ https://github.com/taozhejun/ebpro-hmi-toolkit/releases/download/v1.0.0/emtp_toolkit-1.0.0-py3-none-any.whl#sha256=2f6e57ae563a97f88a532e812763c86396e7e2720006b2832cf7f2c89d2be18e", "pycryptodome==4.6.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["superebpro"]
+
+[tool.setuptools.package-data]
+superebpro = ["vendor/**/*", "data/**/*", "catalog.json"]
+
+[tool.setuptools.exclude-package-data]
+superebpro = ["**/__pycache__/*", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
