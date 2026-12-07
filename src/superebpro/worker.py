@@ -13,13 +13,34 @@ def main():
                 operation=action.removeprefix('direct_')
                 if operation not in ('inspect','roundtrip','plan_color','apply_color'):raise ValueError('Unsupported direct operation')
                 result=getattr(direct,operation)(**args)
+            elif action in ('project_restyle_plan','project_restyle_apply'):
+                from . import project_restyle
+                result=getattr(project_restyle,action.removeprefix('project_restyle_'))(**args)
+            elif action=='layout_build':
+                from . import layout
+                result=layout.build(**args)
+            elif action in ('tag_lookup','binding_audit'):
+                from . import project_builder,restyle_ext
+                _,_,doc,_=project_builder._load(args['project'])
+                if action=='binding_audit':
+                    rows=restyle_ext.binding_audit(doc);result=dict(project=args['project'],mismatches=len(rows),rows=rows[:args.get('limit',500)])
+                else:
+                    import re
+                    pat=re.compile(args['pattern']);rows=[]
+                    for t in doc.tags:
+                        if not pat.search(t.tag_name):continue
+                        try:alt=[];s=restyle_ext.tag_slot(doc,t.tag_name,alt);derived=dict(address=s.address_str,reg_type=s.reg_type,data_width=s.data_width,device=s.device_name,other_patterns=alt)
+                        except ValueError as exc:derived=dict(error=str(exc))
+                        rows.append(dict(tag=t.tag_name,library_address=t.address_str,reg_type=t.reg_type,packed_type=t.packed_type_32,slot=derived))
+                        if len(rows)>=args.get('limit',200):break
+                    result=dict(project=args['project'],matches=len(rows),rows=rows)
             elif action in ('project_generate','project_edit','project_scan'):
                 from . import project_builder
                 operation='inspect' if action=='project_scan' else action.removeprefix('project_')
                 result=getattr(project_builder,operation)(**args)
             else:
                 from . import ui
-                allowed={'list_projects','capture','activate','plan_apply','apply','compile_project','simulate','simulator_capture'}
+                allowed={'list_projects','capture','activate','plan_apply','apply','compile_project','simulate','simulator_capture','open_project','close_project','simulator_tour','js_object_set'}
                 if action not in allowed:raise ValueError('Unsupported worker operation')
                 if action=='list_projects':result=ui.list_projects()
                 else:

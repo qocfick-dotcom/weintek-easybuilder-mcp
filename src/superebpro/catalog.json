@@ -1,6 +1,6 @@
 {
   "schema": "superebpro.capabilities.v1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "qualified_ebpro": "6.10.02.284s (executable SHA256 pinned)",
   "native_canvas": [
     1024,
@@ -10,7 +10,7 @@
     {
       "id": "native_clipboard",
       "status": "implemented",
-      "historical_evidence": "NativeLearning and DemoProject 67-window UI revision; new wrapper qualification is separate"
+      "historical_evidence": "Qualified native samples and anonymized editor validation; each target needs separate qualification"
     },
     {
       "id": "native_geometry",
@@ -24,15 +24,30 @@
     },
     {
       "id": "cmt_javascript",
-      "status": "reference_only",
-      "scope": "Existing 14-page JS/browser work, not exposed as arbitrary resource sync"
+      "status": "implemented_profiled",
+      "scope": "Existing JS object source/geometry through official editor, normalized source readback; Config subscriptions remain user-provided; 100000 UTF-8 byte source budget"
     },
     {
       "id": "direct_project_binary",
       "status": "implemented_profiled",
       "dependency": "optional emtp-toolkit 1.0.0 + pycryptodome 4.6.0",
       "scope": "Lossless compatible full-project parsing, original container roundtrip, protected static edits. Template-based complete project generation and supported object/page/subsystem editing.",
-      "full_parser": "DemoProject original and premium: 72 windows, byte-exact encrypted roundtrip, native page semantic comparison; unknown internal structures remain opaque."
+      "full_parser": "Profile-limited parsing with byte-exact source gate; unknown structures preserved or rejected"
+    },
+    {
+      "id": "project_restyle",
+      "status": "implemented_profiled",
+      "scope": "Hash-bound v1/v2 visual composition; retained functional bytes checked; additions and navigation edits audited separately"
+    },
+    {
+      "id": "layout_build",
+      "status": "implemented",
+      "scope": "Local browser rendering to mockups, backgrounds and state skins; not an HMI browser runtime"
+    },
+    {
+      "id": "simulator_tour",
+      "status": "implemented_profiled",
+      "scope": "Project-owned offline simulator captures and visual-change heuristics; not functional certification"
     }
   ],
   "encoders": {
@@ -71,7 +86,8 @@
       "bit_switch",
       "bit_lamp",
       "navigation",
-      "alarm_display"
+      "alarm_display",
+      "native_display"
     ],
     "subsystems": [
       "Modbus TCP and S7-1200/1500 port declarations",
@@ -86,12 +102,19 @@
       "WTK type74 bounded appearance record",
       "S7 driver477 counted symbol tree",
       "CDataLog v2 qualified single-channel header",
-      "Official archive492 alarm date/time/message column profile, message_chars 1..255"
+      "Official archive492 alarm date/time/message column profile, message_chars 1..255",
+      "WTK type85 archive492 v4/6 counted column/item envelope; opaque preserved"
     ],
     "limits": [
       "Opaque structures preserved, not editable",
       "No live PLC or physical HMI qualification",
       "No arbitrary project/firmware/control-type claim"
     ]
+  },
+  "tool_count": 36,
+  "design_references": {
+    "style": "docs/HMI_B_STYLE.md",
+    "canvas": "docs/JS_CANVAS_GUIDE.md",
+    "evidence": "Synthetic visuals and anonymized methods; no production project data"
   }
 }

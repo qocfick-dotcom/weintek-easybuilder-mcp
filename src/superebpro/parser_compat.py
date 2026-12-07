@@ -29,6 +29,8 @@ def compatibility(records=None):
         from .alarm_profile import try_read
         if try_read(obj,ar):return
         body = ar.pos
+        if ar.remaining and ar._buf[body] == 85:
+            return read_wtk85(obj, ar)
         if ar.remaining and ar._buf[body] == 74:
             return read_wtk74(obj,ar)
         if ar.remaining < 1 or ar._buf[body] != 112:
@@ -49,6 +51,31 @@ def compatibility(records=None):
         evidence.append(dict(kind='trigger_condition_v2_counted_block', body_offset=body,
             end_offset=ar.pos, condition_bytes=size, opaque_condition_preserved=True))
 
+    def read_wtk85(obj, ar):
+        # Official 284 native capture proves the table envelope boundaries:
+        # counted u16 columns and items, then a four-byte trailer. Preserve
+        # all opaque appearance/action bytes. Never scan for the next object.
+        body = ar.pos
+        if ar.archive_version != 492:
+            raise ValueError('WTK85 requires archive 492')
+        obj.part_type = ar.read_u8()
+        if (ar.read_u16(), ar.read_u16()) != (4, 6):
+            raise ValueError('Unsupported WTK85 version profile')
+        obj._read_eb_mini_header(ar)
+        ar.read_bytes(8 + 155 + 40)
+        columns = ar.read_u32()
+        if not 1 <= columns <= 256:
+            raise ValueError('Unsupported WTK85 column profile')
+        ar.read_bytes(columns * 2)
+        count = ar.read_u32()
+        if count > 4096 or count * 2 + 4 > ar.remaining:
+            raise ValueError('Invalid WTK85 counted tail')
+        ar.read_bytes(count * 2 + 4)
+        obj._raw_payload = bytes(ar._buf[body:ar.pos])
+        obj._raw_nested_cobjects = []
+        evidence.append(dict(kind='wtk85_v4_counted_columns',body_offset=body,
+            end_offset=ar.pos,columns=columns,items=count,opaque_fields_preserved=True))
+
     def read_wtk74(obj,ar):
         # A deliberately narrow profile: the official 421 sample contains
         # a bounded appearance record followed by eight separate rectangle objects.
@@ -59,10 +86,13 @@ def compatibility(records=None):
         if (ar.read_u16(),ar.read_u16())!=(1,6):raise CArchiveError('Unknown WTK74 version profile')
         obj._read_eb_mini_header(ar)
         ar.read_bytes(8+155)
-        if ar.read_bytes(12)!=bytes.fromhex('000f000e000182000e000100'):
+        appearance=ar.read_bytes(12)
+        profiles={bytes.fromhex('000f000e000182000e000100'):bytes.fromhex('140000000001'),
+                  bytes.fromhex('050200090000730009000100'):bytes.fromhex('100000000001')}
+        if appearance not in profiles:
             raise CArchiveError('Unknown WTK74 appearance profile')
         name=ar.read_std_wstring()
-        if len(name)>256 or ar.read_bytes(6)!=bytes.fromhex('140000000001'):
+        if len(name)>256 or ar.read_bytes(6)!=profiles[appearance]:
             raise CArchiveError('Unknown WTK74 font profile')
         obj._raw_payload=bytes(ar._buf[body:ar.pos]);obj._raw_nested_cobjects=[]
         evidence.append(dict(kind='wtk74_sampled_v1',body_offset=body,end_offset=ar.pos,
@@ -72,7 +102,7 @@ def compatibility(records=None):
         tag=ar._buf[ar.pos] if ar.remaining else None
         try:return deserialize(obj,ar)
         except CArchiveError as exc:
-            if tag in (74,112):
+            if tag in (74,85,112):
                 # The upstream layer reader catches CArchiveError and tries
                 # a heuristic fallback. Qualified-profile failures must not
                 # be swallowed by that fallback.

@@ -1,0 +1,33 @@
+{
+  "schema": "superebpro.design_tokens.v1",
+  "canvas": [
+    1024,
+    600
+  ],
+  "palette": {
+    "canvas": "#F3F1EB",
+    "surface": "#FFFEFA",
+    "primary": "#465D76",
+    "text": "#263645",
+    "muted": "#687680",
+    "border": "#D9DFDF",
+    "success": "#39775D",
+    "waiting": "#94631D",
+    "danger": "#B74747",
+    "inactive": "#74818A"
+  },
+  "spacing": {
+    "outer": 16,
+    "gap": 12,
+    "radius": 8,
+    "header": 56,
+    "navigation": 56,
+    "action_height": 48
+  },
+  "themes": {
+    "warm": "#F3F1EB",
+    "mist_blue": "#EDF2F5",
+    "pale_green": "#EFF3EE"
+  },
+  "note": "Design reference only; not a PLC address map or native project specification."
+}

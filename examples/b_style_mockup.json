@@ -1,0 +1,52 @@
+{
+  "schema": "superebpro.layout.v1",
+  "mockup_only": true,
+  "css": "body{font-family:\"Microsoft YaHei\",sans-serif;color:#263645}.bar{padding:16px 22px;font-size:20px;background:#FFFEFA;border-bottom:1px solid #D9DFDF}.card{height:100%;padding:18px;border:1px solid #D9DFDF;border-radius:8px;background:#FFFEFA;box-shadow:0 2px 0 #D9DFDF}.sub{font-size:13px;color:#687680;margin-top:10px}.button{background:#465D76;color:white;padding:12px 28px;border-radius:6px;display:inline-block;margin-top:20px}",
+  "pages": [
+    {
+      "window": 10,
+      "name": "b_style_reference",
+      "background": "#F3F1EB",
+      "note": "Generic mockup only; all values are fictitious",
+      "static": [
+        {
+          "rect": [
+            0,
+            0,
+            799,
+            55
+          ],
+          "html": "<div class=\"bar\">设备功能 · 风格参考</div>"
+        },
+        {
+          "rect": [
+            16,
+            76,
+            375,
+            215
+          ],
+          "html": "<div class=\"card\">配色设置<div class=\"sub\">暖白 · 雾蓝 · 浅绿</div><div class=\"button\">暖白</div></div>"
+        },
+        {
+          "rect": [
+            392,
+            76,
+            751,
+            215
+          ],
+          "html": "<div class=\"card\">步序监控<div class=\"sub\">当前步 / 完成条件 / 等待原因</div><div class=\"button\">查看</div></div>"
+        },
+        {
+          "rect": [
+            16,
+            252,
+            751,
+            295
+          ],
+          "html": "<div class=\"sub\">保持正常控件尺寸，稀疏页面允许留白。此示例不接入实际信号。</div>"
+        }
+      ],
+      "items": []
+    }
+  ]
+}

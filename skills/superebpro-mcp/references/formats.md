@@ -1,4 +1,4 @@
-# v0.3 格式与限制
+# v0.4 格式与限制
 
 ## 完整工程 JSON
 
@@ -90,3 +90,13 @@ style 要求 objects 包含全部原控件，另加 `"styles":{"FK_0":{"font":"�
 仅支持 6.10.02.284、容器492/492、190字节静态 CDrawObject 矩形；复制序号字段（1..4）可不同，其余完整对象必须唯一匹配，并通过独立编解码字节一致校验。要求 MFC 类引用边界；不解码完整类注册表。拒绝动态数据块、多状态和有歧义匹配。仅允许正文48..50与52..54这6个RGB字节变化，保留高位字节及所有其他工程明文。此6字节颜色接口不包含修改绑定、动作、窗口、新增对象或任意布局；完整工程支持范围见上面的 project_generate/edit。
 
 第三方后端来源：[ebpro-hmi-toolkit v1.0.0](https://github.com/taozhejun/ebpro-hmi-toolkit/releases/tag/v1.0.0)，依赖版本和下载 SHA256 固定在 pyproject.toml。仅安装到 Python 环境；未将第三方代码并入本工具 vendor。
+
+## restyle v2 / layout / JS
+
+`superebpro.restyle.v2` 使用源工程 SHA256、pages 与逐项 native/widget/image/overlay/bound/clock 清单。原生 style 只允许合格外观字段；skin 支持 flat/dot/toggle/images。`units="px"` 表示字号设计像素，默认 pt。新绑定使用已核对 tag 或 slot_from；新增选项写按钮只继承原选项列表合法值。输出计划后重算再应用到新文件。
+
+`superebpro.layout.v1` 在电脑端渲染 CSS/HTML，输出 PNG 与 restyle v2 规范；mockup_only 仅生成预览。示例在仓库 examples/b_style_mockup.json。完整用法见仓库 docs/WORKFLOW_V2.md 与 src/superebpro/layout.py。
+
+`native_display` 只复制已解析的 22/30/32 类型，参数 source_window/source_index/rect 及有限字体颜色；不更改地址或格式。基础 word_set/bit_switch/bit_lamp/navigation 可用 skin="flat"、corner_radius、border_color。
+
+JS 源码接口参数为 project、window、at、source_path、可选 rect/save。JS 的 rect 为 [x,y,width,height]，与上述闭区间矩形不同；源码需通过官方对话框回读，不能离线改密文，Config 订阅需预先建立。详见仓库 docs/JS_CANVAS_GUIDE.md。

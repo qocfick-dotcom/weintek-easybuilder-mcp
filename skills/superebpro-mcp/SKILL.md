@@ -1,27 +1,25 @@
 ---
 name: superebpro-mcp
-description: 使用 SuperEBPro MCP 或 CLI 分析、生成、重排和验证威纶通 EasyBuilder Pro 原生 HMI；适用于 .cmtp/.emtp 工程、原生剪贴板对象、保留变量动作的 UI 改版、官方离线编译和模拟截图。
+description: 使用 SuperEBPro MCP 或 CLI 生成、改版和验证威纶通原生 HMI；支持工程扫描、保留动作的布局与多态皮肤、已有 JS 对象源码写入、官方编译和离线巡检。
 ---
 
 # SuperEBPro
 
-先调用 `ebpro_doctor` 和 `ebpro_capabilities`。MCP 服务名为 `superebpro`；不可用时使用安装目录的 `.venv/Scripts/superebpro.exe call <工具名> --args-file <绝对JSON路径>`。CLI 与 MCP 调用相同实现。
+先调用 `ebpro_doctor` 与 `ebpro_capabilities`。MCP 服务名 `superebpro`；不可用时用安装目录 `.venv/Scripts/superebpro.exe call <工具名> --args-file <绝对JSON路径>`，CLI 与 MCP 共用实现。v0.4 公开 36 个工具。
 
-- 用户授权的工程/UI 修改可以直接推进；工具计划是供核对的具体数据，不是额外要求用户反复确认。
-- v0.3 有26个工具。完整工程路线为 `project_generate(spec_path,template,output)`、`project_edit(project,spec_path,output)`、`project_scan(project,window=None)`；原生样本编码、UIA/Win32 装配和官方编译路线继续可用。无需 Computer Use。
-- `project_inspect` 仅工程身份和容器头；对象分析使用 `project_scan`。generate 需显式指定本机官方空白模板：硬件、系统窗口及资源沿用模板，业务页面与配置从 JSON 生成。不是从空字节重造全部格式。
-- 已修复两个真实 DemoProject 工程的已知解析异常，各72窗口，整文件解析保存字节一致并有官方对象核对。仅在每个输入都通过完整解析/明文无损往返后允许 edit；未知结构不能跳过。S7符号树及类型112/74未知字段只保留原始字节，不开放语义编辑。
-- generate/edit 限定业务窗口10..49，系统及未改窗口保持原样；生成支持8类基础控件和受限子系统，第9类 `alarm_display` 限定官方492原生profile，已通过完整字体编译及离线报警触发/复位验证。旧433模板须用官方编辑器保存工作副本升级后才能生成AL。用 scan 返回的对象索引编辑；不能混用剪贴板序号、工程序号与页面索引。详见 [formats.md](references/formats.md)。
-- `direct_inspect`/`direct_roundtrip` 用于容器验证/原样副本；`direct_plan_color`/`direct_apply_color` 仍是独立的静态矩形6字节 RGB 路线，要求官方捕获、唯一匹配及固定版本。
-- direct 输出必须是新文件，计划绑定源文件和捕获哈希；应用前重新计算计划。编辑后用官方完整字体编译和离线模拟验证。安装 `-Direct` 可选依赖；doctor 的 direct_backend 报告就绪情况。
-- 所有路径显式使用绝对路径。先 `workspace_create` 创建源快照和工作副本，目标目录必须不存在。原始工程不作为试验副本。
-- `native_build` 接收 JSON batches，输出 `.bin` 和 sidecar，不会自动生成整个 `.cmtp`。格式与限制见 [formats.md](references/formats.md)。
-- 旧工程重排先获得独立 source/moved/restored 三份原生捕获，再 `native_learn_geometry`、`native_relayout`；`native_style` 仅改已校准的 FK/TX 外观并保留全部对象。不能猜未知字段。
-- UI 工具使用已打开的工程，核对完整路径和二进制版本；`activate_window` 只切换已打开的编辑器页。离线 generate/edit 可创建范围内业务页，不能据此假定任意 UI 新建窗口流程已自动化。
-- `plan_apply` 生成工程/页面备份及输入哈希后，审查页面号、append/replace 模式和对象清单，再 `apply`。默认 append；replace 表示明确替换当前页对象。不要将重复执行当成幂等更新。
-- 如果 `apply.json` 为 `needs_review`，检查备份、已经应用的批次和当前页面；不要删除日志盲目重试。只在受控工作副本恢复。
-- 一次只能有一个窗口写操作；同一 PID 有进程互斥，剪贴板跨实例也应串行。GDI 编码由独立进程执行，不要与 UIA 混到同一进程。
-- 生成/编辑输出总是新工程，不覆盖输入；先审查 build sidecar 中对象、地址、修改窗口与子系统计数。官方打开后执行完整字体 `compile`，检查错误及提示，再离线模拟；官方保存升级后再 scan 验证可重新解析。捕获、字节一致、编译、运行和现场验证是不同证据。
-- 现有工具不提供 PLC 在线控制或 HMI 下载；本地 LW/LB 样例不能直接视为真实 PLC 接线。采样持久化、配方操作、现场通信尚未验收，不能将配置生成和编译通过当作运行功能已验证。
+- 用户已授权的工程/UI 修改直接推进；计划用于核对具体输入，不增加反复确认。默认使用隔离副本，输出新文件/目录。
+- `project_inspect` 仅身份/容器头，`project_scan` 读对象与绑定。完整编辑必须先通过源文件解析及明文无损往返；未知结构不能跳过或猜测。
+- `project_generate/edit` 限业务页 10..49；模板承载硬件/系统/资源，不是从零字节重造工程。基础控件、AL profile、子系统及地址限制见 [formats.md](references/formats.md)。
+- 改版优先 `layout_build` → `project_restyle_plan` → `project_restyle_apply`。原生业务对象保留动作/权限/地址；新显示、按钮或导航结构的意义独立核对。restyle 可用已存在的合格全尺寸业务页，系统页 50..99 保护。
+- `tag_lookup` 与 `binding_audit` 用于发现标签/控件缓存地址不一致，不自动改地址。仅从已有合格选项列表复制写入绑定和值；不猜测真实 PLC 点表。
+- 设计参考见仓库 `docs/HMI_B_STYLE.md`；暖白/石板蓝、小图标、宽动作按钮、紧凑 I/O、稳定导航、稀疏页留白。主题入口放设备功能/设置。它是可选设计参考，不覆盖用户偏好。
+- 预览与原生资产共用坐标；预览不证明原生字体、叠放、命中区域或实机表现。透明资产、状态数和尺寸须核对，`font_check` 与 plan lint 预检字体。
+- `js_object_set` 只改已有 JS 对象，通过官方属性页复制回读；Config/订阅需先配置。`rect` 在该接口为 `[x,y,width,height]`，其他布局为闭区间 `[left,top,right,bottom]`。先备份工作副本，不离线修改加密源码。工具预算 100000 UTF-8 字节，限定版型/语言/缩放；不声称通用固件极限。
+- Canvas 2.5D 使用静态烘焙与独立运动层；Q 仅驱动估算行程，I 确认到位。通信过期、冲突与演示必须明确区分。方法见仓库 `docs/JS_CANVAS_GUIDE.md`，没有附带现场模型/逻辑。
+- 原生捕获/编码路线仍使用 A/B/A 校准、计划、备份、哈希与读回。`native_build` 产生剪贴板对象包，不是完整工程；FK/TX 样式仅在已校准范围修改。
+- UI 写入串行；核对工程完整路径、版本与目标页。`needs_review` 表示可能部分应用，检查日志后恢复，不盲目重放。不得自动运行旧项目脚本或猜最新临时目录。
+- `compile` 使用官方完整字体编译，检查新产物、错误与注意。`simulator_tour` 提供逐步截图和变化比例；变化不是业务验收。只操作当前工程拥有的模拟器。
+- `close_project` 会终止编辑器及子进程，可能丢失未保存编辑；默认拒绝，只有保存/核对并明确允许丢弃后设置 `discard_unsaved=true`。它不是交付前必需步骤。
+- `deliver` 输出哈希清单与证据。生成、编译、离线运行、实体设备为不同证据，不承诺任意机型 FPS。无 PLC 在线控制和 HMI 下载工具。
 
-交付使用 `deliver`，保留当前工程和编译结果的哈希、差异审计、截图及未验证项目。新电脑先运行 doctor 和离线示例；历史通过记录不能替代新机器验收。
+跨机器重建环境，使用本机合法 EBPro/模板/字体。发布时排除实际工程、编译文件、点表、CAD、现场截图、账户路径和原始验证记录；只发布通用实现、合成示例与匿名方法。

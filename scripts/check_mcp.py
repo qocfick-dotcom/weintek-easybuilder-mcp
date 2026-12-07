@@ -9,7 +9,7 @@ async def main():
     async with stdio_client(StdioServerParameters(command=sys.executable,args=['-m','superebpro.server'],env={'PYTHONUTF8':'1','PYTHONDONTWRITEBYTECODE':'1','PYTHONPATH':str(root/'src')})) as (r,w):
         async with ClientSession(r,w) as session:
             init=await session.initialize();listing=await session.list_tools();names=[t.name for t in listing.tools]
-            assert len(names)==26 and len(names)==len(set(names))
+            assert len(names)==36 and len(names)==len(set(names))
             doctor=await session.call_tool('ebpro_doctor',{});assert not doctor.isError
             result=doctor.structuredContent;assert result['vendor_integrity_errors']==[]
             with tempfile.TemporaryDirectory(prefix='superebpro-mcp-test-') as d:
@@ -47,8 +47,21 @@ async def main():
                     assert EmtpDocument.load(Path(d)/'edited-project.emtp').get_window(10).all_objects[1].text=='Edited'
                     scanned=await session.call_tool('ebpro_project_scan',dict(project=str(Path(d)/'edited-project.emtp'),window=10))
                     assert not scanned.isError,scanned
+                    source=Path(d)/'edited-project.emtp'
+                    restyle_spec=Path(d)/'restyle.json'
+                    core.write(restyle_spec,dict(schema='superebpro.restyle.v2',source_sha256=core.sha(source.read_bytes()),
+                        pages=[dict(window=10,items=[dict(native=0),dict(native=1,style=dict(text_color='#465D76'))])]))
+                    planned=await session.call_tool('ebpro_project_restyle_plan',dict(project=str(source),spec_path=str(restyle_spec),output=str(Path(d)/'restyle-plan.json')))
+                    assert not planned.isError,planned
+                    restyled=await session.call_tool('ebpro_project_restyle_apply',dict(plan_path=str(Path(d)/'restyle-plan.json'),output=str(Path(d)/'restyled.emtp')))
+                    assert not restyled.isError and restyled.structuredContent['all_retained_functional_bytes_exact'],restyled
+                    for tool,args in [('ebpro_font_check',dict(fonts=['Arial'])),
+                                      ('ebpro_tag_lookup',dict(project=str(source),pattern='.*')),
+                                      ('ebpro_binding_audit',dict(project=str(source)))]:
+                        checked=await session.call_tool(tool,args);assert not checked.isError,checked
             report=dict(server=init.serverInfo.model_dump(),protocol=init.protocolVersion,tools=names,
-                initialize=True,list_tools=True,doctor=True,build=True,inspect=True,error_path=True,direct_four_tools=direct_checked,project_generate_edit_scan=direct_checked,ui_mutated=False)
+                initialize=True,list_tools=True,doctor=True,build=True,inspect=True,error_path=True,direct_four_tools=direct_checked,project_generate_edit_scan=direct_checked,
+                restyle_plan_apply=direct_checked,font_tag_binding_calls=direct_checked,ui_mutated=False)
             out=root/'validation';out.mkdir(exist_ok=True)
             (out/'mcp_protocol.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
             (out/'tool_schemas.json').write_text(json.dumps([t.model_dump() for t in listing.tools],ensure_ascii=False,indent=2),encoding='utf-8')

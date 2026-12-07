@@ -5,6 +5,32 @@ pytest.importorskip('emtp_toolkit')
 from emtp_toolkit import EmtpDocument
 from superebpro import core,project_builder as pb
 
+def test_native_display_copy_preserves_binding_and_rejects_input(tmp_path):
+    from emtp_toolkit.builder import ProjectBuilder
+    d=EmtpDocument.new_blank();b=ProjectBuilder(d)
+    w=b.window(20,'Source',reset=True)
+    w.add_numeric_display('LW1000',(10,10,110,40),data_format=9,int_digits=4,frac_digits=2)
+    w.add_numeric_input('LW1002',(10,50,110,80))
+    from emtp_toolkit.objects import CPartObject
+    w.add(CPartObject.make_option_list('LW1004',(10,100,110,150),['A','B']))
+    source=tmp_path/'source.emtp';source.write_bytes(d.save())
+    scan=pb.inspect(str(source),20)
+    indices=[o['index'] for o in scan['windows'][0]['objects'] if o['part_type'] in (29,30,64)]
+    item=dict(id='copy',type='native_display',source_window=20,source_index=indices[0],rect=[200,100,400,150],font_size=20)
+    spec=dict(schema='superebpro.project.v1',pages=[dict(id=11,title='Dashboard',mode='replace',objects=[item])])
+    sp=tmp_path/'spec.json';core.write(sp,spec);out=tmp_path/'out.emtp'
+    pb.edit(str(source),str(sp),str(out))
+    from superebpro.parser_compat import load
+    result=load(out);original=result.get_window(20).all_objects[indices[0]];cloned=result.get_window(11).all_objects[-1]
+    assert vars(original.slots[0])==vars(cloned.slots[0])
+    assert original.type_params==cloned.type_params
+    assert original.ctrl_flags==cloned.ctrl_flags
+    assert cloned.rect==(200,100,400,150)
+    item['source_index']=indices[1];core.write(sp,spec)
+    with pytest.raises(ValueError,match='read-only'):pb.edit(str(source),str(sp),str(tmp_path/'bad.emtp'))
+    item['source_index']=indices[2];core.write(sp,spec)
+    with pytest.raises(ValueError,match='read-only'):pb.edit(str(source),str(sp),str(tmp_path/'option_bad.emtp'))
+
 @pytest.fixture
 def setup(tmp_path):
     # Package blank template is a test input, not an installed vendor template.
@@ -83,3 +109,41 @@ def test_declared_plc_binding_and_subsystems(setup,tmp_path):
     with pytest.raises(ValueError):pb.address('PLC:I-100.0',True,d,writable=True)
     with pytest.raises(ValueError):pb.address('PLC:M-100',True,d)
     assert pb.address('PLC:M-10.1',True,d).format_address_str()=='101'
+
+def _skin_spec(skin_fields):
+    return {'schema':'superebpro.project.v1','startup_window':10,'pages':[
+        {'id':10,'title':'Home','mode':'replace','objects':[
+            {'id':'lamp','type':'bit_lamp','rect':[10,10,169,59],'address':'LB100','off_color':'#2A363C','on_color':'#2E5A1C',**skin_fields},
+            {'id':'lamp2','type':'bit_lamp','rect':[200,10,359,59],'address':'LB101','off_color':'#2A363C','on_color':'#2E5A1C',**skin_fields},
+            {'id':'set','type':'word_set','rect':[10,100,209,179],'address':'LW1000','value':1,'label':'Start','bg_color':'#5A1E1C',**skin_fields},
+            {'id':'nav','type':'navigation','rect':[10,200,129,265],'target_window':10,'label':'Home','bg_color':'#1E292E',**skin_fields}]}]}
+
+def test_flat_skin_binds_project_picture_groups(tmp_path):
+    from emtp_toolkit.objects import SYS_PIC_BIT_LAMP
+    source=tmp_path/'blank.emtp';source.write_bytes(EmtpDocument.new_blank().save())
+    sp=tmp_path/'flat.json';core.write(sp,_skin_spec({'skin':'flat','corner_radius':6}))
+    out=tmp_path/'flat.emtp';report=pb.generate(str(sp),str(source),str(out))
+    assert report['full_parser_roundtrip_exact'] and report['untouched_windows_exact']
+    doc=EmtpDocument.load(out);objs=doc.get_window(10).all_objects
+    lamp,lamp2,ws,nav=objs[-4:]
+    groups={g.group_guid:g for g in doc.picture_lib.groups}
+    for o in (lamp,ws,nav):
+        assert o.base.pic_group_guid!=SYS_PIC_BIT_LAMP and o.base.pic_group_guid in groups
+        assert groups[o.base.pic_group_guid].group_name.startswith('SEBP_FLAT_')
+    # identical size and colours share one picture group
+    assert lamp.base.pic_group_guid==lamp2.base.pic_group_guid
+    assert len({o.base.pic_group_guid for o in (lamp,ws,nav)})==3
+
+def test_default_skin_keeps_system_shape(tmp_path):
+    from emtp_toolkit.objects import SYS_PIC_BIT_LAMP
+    source=tmp_path/'blank.emtp';source.write_bytes(EmtpDocument.new_blank().save())
+    sp=tmp_path/'default.json';core.write(sp,_skin_spec({}))
+    out=tmp_path/'default.emtp';pb.generate(str(sp),str(source),str(out))
+    lamp=EmtpDocument.load(out).get_window(10).all_objects[-4]
+    assert lamp.base.pic_group_guid==SYS_PIC_BIT_LAMP
+
+@pytest.mark.parametrize('fields,msg',[({'skin':'glossy'},'skin must be'),({'corner_radius':6},'require skin')])
+def test_flat_skin_validation(tmp_path,fields,msg):
+    source=tmp_path/'blank.emtp';source.write_bytes(EmtpDocument.new_blank().save())
+    sp=tmp_path/'bad.json';core.write(sp,_skin_spec(fields))
+    with pytest.raises(ValueError,match=msg):pb.generate(str(sp),str(source),str(tmp_path/'bad.emtp'))

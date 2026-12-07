@@ -1,71 +1,77 @@
-# SuperEBPro MCP 0.3
+# SuperEBPro MCP 0.4
 
-威纶通 EasyBuilder Pro 原生 HMI 工程工具。统一 Python 核心、CLI、stdio MCP 和 Agent Skill。支持从官方空白模板离线生成完整工程、编辑已证明无损的现有工程，以及原生对象样本编码 + UIA/Win32 装配。不依赖 Computer Use，不提供 PLC 在线控制或 HMI 下载。
+威纶通 EasyBuilder Pro 原生 HMI 工程工具。统一 Python 核心、CLI、stdio MCP 和 Agent Skill，覆盖离线工程生成、保留动作的 UI 改版、原生 JS 对象源码接入，以及官方编译和离线巡检。
 
 ## 当前能力
 
-1.基于离线工程的编辑、修改以及大量控件生成。
-2.基于在线工程的窗口读取与剪切板识别粘贴实现大量控件修改。
-3.基于js控件实现高级复杂功能的窗口UI。
+| 方向 | 可以做什么 | 交付/边界 |
+|---|---|---|
+| 离线工程 | 从官方模板生成业务页面；扫描、编辑已证明无损的工程 | 新工程文件与审计；未知字段保留 |
+| 原生 UI 改版 | 重排控件、调整字体与图片皮肤、增加有明确绑定的状态显示 | 保留原控件动作、权限和地址；计划绑定源文件哈希 |
+| 布局到工程 | 同一份布局 JSON 生成预览、静态底图、按钮状态图和 restyle v2 规范 | HTML/CSS 在电脑端渲染成资产，HMI 运行原生控件 |
+| 原生编辑器 | 识别已打开工程、捕获/粘贴原生对象、精确打开工程 | “编辑器连接”不表示连接 PLC 在线控制 |
+| JS 高级画面 | 向已有 JS 对象写入源码，读回核对，可调整位置尺寸 | 配置订阅需预先建立；提供 Canvas 2.5D 接入指南 |
+| 验证与交付 | 字体检查、绑定审计、官方完整字体编译、模拟器逐步截图、哈希清单 | 不含 HMI 下载或 PLC 在线控制；实机另行验收 |
 
+共有 **36 个 MCP 工具**。完整范围见 [能力表](docs/CAPABILITIES.md)，接口与参数见 [工具索引](docs/TOOLS.md)。
+
+## HMI 审美与布局参考
+
+提供一套可复用的 **B 风格**：暖白底、石板蓝主色、轻边框与浅层按钮、稳定的页眉和底部导航。稀疏页面保留正常控件尺寸与留白；气缸强调宽按钮与精简 I/O 提示；伺服使用轴卡片与模式分区；设备视图强调执行件、到位反馈和少量固定视角。
+
+![B 风格通用布局示意，非实机截图](docs/assets/hmi-b-reference.png)
+
+- [B 风格设计指南](docs/HMI_B_STYLE.md)：配色、尺寸、菜单、首页、气缸、伺服、参数、步序和设备视图。
+- [独立参考图源](docs/assets/hmi-b-reference.svg)：原创通用示意；无现场名称、真实点表或 CAD。
+- [原生 UI 接入流程](docs/WORKFLOW_V2.md)：设计稿怎样落成可编译工程。
+- [Canvas 2.5D 接入指南](docs/JS_CANVAS_GUIDE.md)：轻量材质、独立运动、输入确认、失效状态与性能验证。
+
+参考图用于设计讨论，不是可下载 HMI 工程，也不是设备性能证明。项目坐标、绑定、互锁与动作必须按用户自己的工程重新核对。
 
 ## 安装与迁移
 
-Windows x64、Python 3.13。编辑器操作还需要匹配的 EasyBuilder Pro V6.10.02.284s 和所用中文字体。拷贝本目录源码或解压发布包后运行：
+Windows x64、Python 3.13。编辑器操作限定已校验的 EasyBuilder Pro **6.10.02.284s** 与匹配字体；布局渲染还需本机 Edge/Chrome（可用 `SUPEREBPRO_BROWSER` 指定）。
 
 ```powershell
-.\install.ps1 -ConfigureCodex
+.\install.ps1 -Direct -ConfigureCodex
 .\.venv\Scripts\superebpro.exe doctor
 .\.venv\Scripts\superebpro.exe capabilities
+.\.venv\Scripts\superebpro.exe tools
 ```
 
-需要完整工程生成、解析及直接文件编辑时使用 `.\install.ps1 -Direct -ConfigureCodex`。此选项额外安装固定版本和 SHA256 的第三方 emtp-toolkit 1.0.0；本包提供经实测的兼容修复，迁移包不捆绑第三方 wheel。模板路径必须显式提供，新电脑使用其本机合法安装的官方模板。
+`-Direct` 安装固定版本及 SHA256 的可选 emtp-toolkit 1.0.0；完整工程、restyle 和布局路线需要它。本库不捆绑第三方 wheel、EasyBuilder Pro、官方模板或字体，使用者提供合法安装。只用原生剪贴板路线可省略 `-Direct`。
 
-不复制旧 `.venv`、PID/HWND、运行日志到新电脑。安装脚本会重建环境；只新增 Codex 的 `superebpro` MCP 和同名 Skill，并备份配置。MCP 注册后需让 Codex 新建/重新加载工具会话；当前已运行会话不保证热发现。
+`-ConfigureCodex` 备份配置并注册 MCP 与 Skill；其他 Agent 使用 stdio：command 为安装目录下 `.venv/Scripts/python.exe`，args 为 `["-m","superebpro.server"]`，env 为 `{"PYTHONUTF8":"1","PYTHONDONTWRITEBYTECODE":"1"}`。注册后重新加载工具会话。无需原开发机路径；不要复制旧虚拟环境、窗口句柄或日志。
 
-其他支持 MCP 的 Agent 使用 stdio 配置：command=`<安装目录>/.venv/Scripts/python.exe`，args=`["-m","superebpro.server"]`，env=`{"PYTHONUTF8":"1","PYTHONDONTWRITEBYTECODE":"1"}`。无需设置 cwd；无需访问原 `D:/Work/HmiExamples`。
+## 使用流程
 
-## 接口与示例
+1. `doctor` / `capabilities` 检查环境与边界；`workspace_create` 创建隔离副本。
+2. `project_scan` 盘点对象，必要时执行 `tag_lookup` / `binding_audit`。
+3. 生成新页面使用 `project_generate`；现有页面改版使用 `layout_build` → `project_restyle_plan` → `project_restyle_apply`。
+4. JS 内容使用 `js_object_set` 写入**已有**对象；先备份工程，再读回核对源码。
+5. 官方完整字体 `compile` → `simulate` / `simulator_tour` → 功能核对 → `deliver`。
+
+工具名均带 `ebpro_` 前缀。CLI 与 MCP 共用实现：
 
 ```powershell
-.\.venv\Scripts\superebpro.exe tools
-.\.venv\Scripts\superebpro.exe call ebpro_native_build --args-file D:\Work\build_args.json
+.\.venv\Scripts\superebpro.exe call ebpro_native_build --args-file C:\Work\build_args.json
 ```
 
-`build_args.json` 内容：`{"spec_path":"C:/Tools/superebpro-mcp/examples/native_page.json","output":"D:/Work/demo-build"}`。output 必须是新目录。完整字段见 [格式说明](skills/superebpro-mcp/references/formats.md)。CLI `call` 与 MCP 工具名及参数一致。
+参数文件例：`{"spec_path":"C:/Tools/superebpro-mcp/examples/native_page.json","output":"C:/Work/demo-build"}`。路径必须绝对，输出目录必须不存在。见 [格式说明](skills/superebpro-mcp/references/formats.md) 与 [布局示例](examples/b_style_mockup.json)。
 
-26 个工具覆盖：doctor、capabilities、project_inspect、workspace_create、native_inspect、native_compare、native_build、native_learn_geometry、native_relayout、native_style、list_projects、activate_window、capture_window、plan_apply、apply、compile、simulate、simulator_capture、deliver、direct_inspect、direct_roundtrip、direct_plan_color、direct_apply_color，以及 project_generate、project_edit、project_scan（工具名均以 `ebpro_` 开头）。
+## 能力边界与验证
 
-完整工程接口：
+完整工程编辑前，源文件必须通过解析及明文无损往返；未知结构不能跳过。`project_generate/edit` 限业务页 10..49；restyle 可处理已存在的合格全尺寸业务页，保护系统页 50..99。它们不是任意控件、任意版本的通用编辑器。
 
-- `project_generate(spec_path,template,output)`：按 JSON 规范创建完整 `.cmtp/.emtp`，例 `template="C:/EBpro/project/template_1024x600.cmtp"`、`spec_path="C:/Tools/superebpro-mcp/examples/offline_project.json"`。输出必须是不存在的绝对文件路径。
-- `project_edit(project,spec_path,output)`：追加/重建业务页面，或调整已支持对象的布局、外观和地址。源工程必须先通过完整解析与明文无损往返检查。
-- `project_scan(project,window=None)`：读取窗口、对象类型、坐标、标签、可识别地址及子系统清单；不代表现场通信验证。
+JS 原生 Canvas 与桌面浏览器运行环境不同。电脑预览帧率、离线模拟帧率、实机帧率必须分别记录；不作全系列屏幕的 FPS 保证。工具不提供 PLC 在线控制、HMI 下载或受保护编译工程反编译。采样持久化、配方操作和现场通信不因“编译通过”自动视为已验收。
 
-“从零生成”以官方模板承载硬件、系统窗口、字体和资源，再生成业务页面与配置；不声称从零拼凑全部厂商文件字段。基础示例含3页、8类控件；`examples/offline_project_with_alarms.json` 扩展为4页（10/11/12/13）、9类控件。可选子系统支持通信端口、标签、文字库、报警配置、采样、配方和宏。
+本次验证范围见 [公开验证摘要](docs/VALIDATION.md)。复现软件检查：
 
-离线工程流程：检查环境 → 指定模板或工作副本 → scan/编写规范 → generate/edit 到新文件 → 官方打开与完整字体编译 → 离线模拟 → 官方保存后重新解析核对 → 交付。原生装配路线仍使用 capture/build → plan_apply → apply → 编译与模拟。
+```powershell
+python -m pytest -q
+python scripts/check_mcp.py
+```
 
-## 范围与边界
+`pytest` 是开发测试依赖，需另行安装；使用已安装本库的 Python 环境。完整测试需可选 direct 依赖、Windows 字体及 Edge/Chrome。原始验证日志留在本地 `validation/`。
 
-- project_inspect 仅工程身份/容器头；project_scan 才读取工程对象。v0.3 已修复两份内部测试工程的已知解析阻碍，完整解析再保存达到整文件逐字节一致，并与官方原生捕获核对。此证据不等于任意工程、版本或控件均可完整语义编辑。
-- project_generate/edit 限定业务页10..49，保护其他窗口；未知对象和字段原样保留，不允许猜测其字段修改。S7 符号树仅支持有界解析及无损保留，未开放符号树语义编辑。
-- direct_plan_color / direct_apply_color 仅调整经原生捕获确认的唯一静态矩形填充/边框 RGB，限定 6.10.02.284、492/492、190 字节对象。修改最多6字节，其他明文完全一致；输出新文件，仍须官方编译和离线模拟。
-- native_build 生成原生剪贴板对象包；project_generate 才输出完整工程。第9类 `alarm_display` 限定官方492格式，已通过完整字体编译及离线模拟报警触发/复位；支持位置、四色和消息字符数，拒绝未知对象前缀。旧433模板可生成基础8类；使用AL前，先将模板工作副本用官方编辑器保存升级492。
-- 原生新建编码器限定在采样的控件/格式/1024×600。Local HMI 地址是测试镜像，不表示 PLC 接线完成。
-- 旧控件移动依赖独立 A/B/A 证据；样式仅支持已校准 FK/TX，其他复杂对象保留原始业务数据。
-- apply 校验源哈希、修正粘贴偏移、严格比较对象正文；未知原生重序列化差异会停在 needs_review，而不会忽略。
-- UI操作按工程/PID互斥；失败可能留下未保存的部分编辑，保留计划备份和日志，不盲目重试。
-- 编译使用厂商软件，可能覆盖同名编译产物。simulate 仅离线；截图不是完整功能验收。
-- JS和浏览器历史路线见能力文档，未暴露会选择“最新临时目录”的旧同步脚本。
-
-## 工程结构
-
-`src/superebpro/` 统一核心和 MCP；`vendor/` 119 个受控样本/编码器/适配器及 SHA256 清单；`examples/` 原生构建示例；`tests/` 回归测试；`scripts/` 注册/协议验收/发布脚本；`skills/` 跨 Agent 指南；`validation/` 与 `dist/` 为本地生成目录，不纳入公开仓库。
-
-查看 [能力及验证说明](docs/CAPABILITIES.md)。历史项目证据与新封装测试分别记录，不把历史成功扩展成任意版本/机型可用。
-
-本轮39项回归通过；26个MCP工具注册及新增3个工程API实际调用通过。含AL的完整工程编译0错误/1条Arial字体注意，模拟验证LB110报警出现及复位清除；采样持久化、配方操作、真实设备通信仍未验收。
-
-
-公开仓库不包含私有项目、原始测试证据或截图；历史工程验证仅保留匿名摘要。请参阅 PUBLICATION.md 和 THIRD_PARTY_NOTICES.md。
+公开内容只包含通用实现、合成测试、匿名技术经验与原创布局示意。实际工程、现场截图、点表、CAD、编译产物和凭据不随仓库发布。见 [发布范围](PUBLICATION.md) 与 [第三方说明](THIRD_PARTY_NOTICES.md)。

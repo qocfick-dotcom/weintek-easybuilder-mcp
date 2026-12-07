@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2136" height="1408" viewBox="0 0 2136 1408" font-family="Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="2136" height="1408" rx="0" fill="#E8ECEB" stroke="none" />
+<text x="32" y="43" font-size="30" fill="#263645" font-weight="700" text-anchor="start">B STYLE  /  原生 HMI 布局参考</text>
+<text x="32" y="77" font-size="18" fill="#687680" font-weight="400" text-anchor="start">暖白底 · 石板蓝 · 克制层次 · 固定导航 · 清楚反馈</text>
+<text x="2104" y="52" font-size="18" fill="#687680" font-weight="400" text-anchor="end">原创通用示意 · 非实机截图</text>
+<g transform="translate(32,108)">
+<rect x="0" y="0" width="1024" height="600" rx="10" fill="#F3F1EB" stroke="#CDD5D8" />
+<rect x="1" y="1" width="1022" height="55" rx="10" fill="#FFFEFA" stroke="none" />
+<text x="22" y="35" font-size="18" fill="#465D76" font-weight="700" text-anchor="start">DEMO</text>
+<path d="M94,16 L94,40" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="114" y="35" font-size="21" fill="#263645" font-weight="600" text-anchor="start">气缸控制</text>
+<rect x="765" y="13" width="110" height="30" rx="15" fill="#EAEDEF" stroke="none" />
+<circle cx="780" cy="28" r="4" fill="#74818A"/>
+<text x="793" y="34" font-size="14" fill="#74818A" font-weight="500" text-anchor="start">手动模式</text>
+<text x="990" y="34" font-size="16" fill="#687680" font-weight="400" text-anchor="end">09:41</text>
+<path d="M0,56 L1024,56" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="1" y="544" width="1022" height="55" rx="0" fill="#FFFEFA" stroke="none" />
+<path d="M0,544 L1024,544" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="52" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="85" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">首页</text>
+<rect x="250" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="283" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">生产</text>
+<rect x="416" y="550" width="190" height="42" rx="6" fill="#E8EDF1" stroke="none" />
+<rect x="448" y="562" width="15" height="15" rx="3" fill="none" stroke="#465D76" />
+<text x="481" y="578" font-size="17" fill="#465D76" font-weight="600" text-anchor="start">调试</text>
+<rect x="646" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="679" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">参数</text>
+<rect x="844" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="877" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">设备功能</text>
+<rect x="16" y="74" width="140" height="42" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="16" y="72" width="140" height="42" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M24,74 L148,74" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="86.0" y="99.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">执行区 A</text>
+<rect x="168" y="74" width="140" height="42" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="168" y="72" width="140" height="42" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M176,74 L300,74" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="238.0" y="99.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">执行区 B</text>
+<text x="992" y="98" font-size="14" fill="#687680" font-weight="400" text-anchor="end">独立命令 · 独立到位确认</text>
+<rect x="16" y="134" width="992" height="100" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="16" y="132" width="992" height="100" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="36" y="160" font-size="18" fill="#263645" font-weight="600" text-anchor="start">01  夹紧组件</text>
+<circle cx="42" cy="189" r="5" fill="#C1C9CE"/>
+<text x="54" y="194" font-size="14" fill="#687680" font-weight="400" text-anchor="start">原位</text>
+<text x="36" y="217" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<circle cx="172" cy="189" r="5" fill="#39775D"/>
+<text x="184" y="194" font-size="14" fill="#687680" font-weight="400" text-anchor="start">工作位</text>
+<text x="166" y="217" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<rect x="316" y="165" width="146" height="30" rx="15" fill="#E7F1E9" stroke="none" />
+<circle cx="331" cy="180" r="4" fill="#39775D"/>
+<text x="344" y="186" font-size="14" fill="#39775D" font-weight="500" text-anchor="start">工作位确认</text>
+<rect x="514" y="159" width="218" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="514" y="157" width="218" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M522,159 L724,159" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="623.0" y="187.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">退回原位</text>
+<rect x="750" y="159" width="238" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="750" y="157" width="238" height="48" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M758,159 L980,159" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="869.0" y="187.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">前进工作位</text>
+<rect x="16" y="246" width="992" height="100" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="16" y="244" width="992" height="100" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="36" y="272" font-size="18" fill="#263645" font-weight="600" text-anchor="start">02  横移组件</text>
+<circle cx="42" cy="301" r="5" fill="#C1C9CE"/>
+<text x="54" y="306" font-size="14" fill="#687680" font-weight="400" text-anchor="start">原位</text>
+<text x="36" y="329" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<circle cx="172" cy="301" r="5" fill="#C1C9CE"/>
+<text x="184" y="306" font-size="14" fill="#687680" font-weight="400" text-anchor="start">工作位</text>
+<text x="166" y="329" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<rect x="316" y="277" width="146" height="30" rx="15" fill="#F7EEDD" stroke="none" />
+<circle cx="331" cy="292" r="4" fill="#94631D"/>
+<text x="344" y="298" font-size="14" fill="#94631D" font-weight="500" text-anchor="start">等待输入</text>
+<rect x="514" y="271" width="218" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="514" y="269" width="218" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M522,271 L724,271" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="623.0" y="299.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">退回原位</text>
+<rect x="750" y="271" width="238" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="750" y="269" width="238" height="48" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M758,271 L980,271" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="869.0" y="299.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">前进工作位</text>
+<rect x="16" y="358" width="992" height="100" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="16" y="356" width="992" height="100" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="36" y="384" font-size="18" fill="#263645" font-weight="600" text-anchor="start">03  顶升组件</text>
+<circle cx="42" cy="413" r="5" fill="#39775D"/>
+<text x="54" y="418" font-size="14" fill="#687680" font-weight="400" text-anchor="start">原位</text>
+<text x="36" y="441" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<circle cx="172" cy="413" r="5" fill="#C1C9CE"/>
+<text x="184" y="418" font-size="14" fill="#687680" font-weight="400" text-anchor="start">工作位</text>
+<text x="166" y="441" font-size="12" fill="#687680" font-weight="400" text-anchor="start">I&lt;字节&gt;.&lt;位&gt;</text>
+<rect x="316" y="389" width="146" height="30" rx="15" fill="#E7F1E9" stroke="none" />
+<circle cx="331" cy="404" r="4" fill="#39775D"/>
+<text x="344" y="410" font-size="14" fill="#39775D" font-weight="500" text-anchor="start">原位确认</text>
+<rect x="514" y="383" width="218" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="514" y="381" width="218" height="48" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M522,383 L724,383" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="623.0" y="411.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">退回原位</text>
+<rect x="750" y="383" width="238" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="750" y="381" width="238" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M758,383 L980,383" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="869.0" y="411.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">前进工作位</text>
+<text x="28" y="502" font-size="14" fill="#687680" font-weight="400" text-anchor="start">输出命令与输入确认分开显示；估算运动不代替实际到位。</text>
+</g>
+<g transform="translate(1080,108)">
+<rect x="0" y="0" width="1024" height="600" rx="10" fill="#F3F1EB" stroke="#CDD5D8" />
+<rect x="1" y="1" width="1022" height="55" rx="10" fill="#FFFEFA" stroke="none" />
+<text x="22" y="35" font-size="18" fill="#465D76" font-weight="700" text-anchor="start">DEMO</text>
+<path d="M94,16 L94,40" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="114" y="35" font-size="21" fill="#263645" font-weight="600" text-anchor="start">伺服调试</text>
+<rect x="765" y="13" width="110" height="30" rx="15" fill="#EAEDEF" stroke="none" />
+<circle cx="780" cy="28" r="4" fill="#74818A"/>
+<text x="793" y="34" font-size="14" fill="#74818A" font-weight="500" text-anchor="start">手动模式</text>
+<text x="990" y="34" font-size="16" fill="#687680" font-weight="400" text-anchor="end">09:41</text>
+<path d="M0,56 L1024,56" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="1" y="544" width="1022" height="55" rx="0" fill="#FFFEFA" stroke="none" />
+<path d="M0,544 L1024,544" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="52" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="85" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">首页</text>
+<rect x="250" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="283" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">生产</text>
+<rect x="416" y="550" width="190" height="42" rx="6" fill="#E8EDF1" stroke="none" />
+<rect x="448" y="562" width="15" height="15" rx="3" fill="none" stroke="#465D76" />
+<text x="481" y="578" font-size="17" fill="#465D76" font-weight="600" text-anchor="start">调试</text>
+<rect x="646" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="679" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">参数</text>
+<rect x="844" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="877" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">设备功能</text>
+<rect x="16" y="72" width="208" height="76" rx="8" fill="#465D76" stroke="#D9DFDF" />
+<text x="34" y="101" font-size="18" fill="#FFFFFF" font-weight="600" text-anchor="start">01  横移轴</text>
+<text x="34" y="128" font-size="13" fill="#D9E5EC" font-weight="400" text-anchor="start">已使能 · 无报警</text>
+<rect x="16" y="160" width="208" height="76" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="34" y="189" font-size="18" fill="#263645" font-weight="600" text-anchor="start">02  升降轴</text>
+<text x="34" y="216" font-size="13" fill="#687680" font-weight="400" text-anchor="start">已使能 · 无报警</text>
+<rect x="16" y="248" width="208" height="76" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="34" y="277" font-size="18" fill="#263645" font-weight="600" text-anchor="start">03  定位轴</text>
+<text x="34" y="304" font-size="13" fill="#687680" font-weight="400" text-anchor="start">已使能 · 无报警</text>
+<rect x="240" y="74" width="768" height="90" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="240" y="72" width="768" height="90" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="262" y="101" font-size="14" fill="#687680" font-weight="400" text-anchor="start">实际位置</text>
+<text x="262" y="137" font-size="25" fill="#263645" font-weight="600" text-anchor="start">128.40 mm</text>
+<text x="511" y="101" font-size="14" fill="#687680" font-weight="400" text-anchor="start">实际速度</text>
+<text x="511" y="137" font-size="25" fill="#263645" font-weight="600" text-anchor="start">0.00 mm/s</text>
+<text x="760" y="101" font-size="14" fill="#687680" font-weight="400" text-anchor="start">轴状态</text>
+<text x="760" y="137" font-size="21" fill="#263645" font-weight="600" text-anchor="start">定位完成</text>
+<rect x="240" y="180" width="184" height="44" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="240" y="178" width="184" height="44" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M248,180 L416,180" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="332.0" y="206.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">轴模式</text>
+<rect x="436" y="180" width="184" height="44" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="436" y="178" width="184" height="44" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M444,180 L612,180" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="528.0" y="206.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">工位模式</text>
+<rect x="240" y="240" width="768" height="264" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="240" y="238" width="768" height="264" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="262" y="271" font-size="18" fill="#263645" font-weight="600" text-anchor="start">定位与点动</text>
+<text x="262" y="310" font-size="14" fill="#687680" font-weight="400" text-anchor="start">目标位置</text>
+<rect x="358" y="284" width="226" height="44" rx="5" fill="#F2F4F2" stroke="#D9DFDF" />
+<text x="566" y="313" font-size="22" fill="#263645" font-weight="400" text-anchor="end">150.00  mm</text>
+<rect x="624" y="286" width="358" height="44" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="624" y="284" width="358" height="44" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M632,286 L974,286" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="803.0" y="312.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">执行定位</text>
+<path d="M262,350 L982,350" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="262" y="382" font-size="15" fill="#687680" font-weight="400" text-anchor="start">点动速度  20.0 mm/s</text>
+<rect x="262" y="413" width="224" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="262" y="411" width="224" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M270,413 L478,413" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="374.0" y="441.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">−  负向点动</text>
+<rect x="498" y="413" width="224" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="498" y="411" width="224" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M506,413 L714,413" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="610.0" y="441.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">＋  正向点动</text>
+<rect x="734" y="413" width="248" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="734" y="411" width="248" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M742,413 L974,413" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="858.0" y="441.0" font-size="17" fill="#B74747" font-weight="600" text-anchor="middle">停止</text>
+</g>
+<g transform="translate(32,756)">
+<rect x="0" y="0" width="1024" height="600" rx="10" fill="#F3F1EB" stroke="#CDD5D8" />
+<rect x="1" y="1" width="1022" height="55" rx="10" fill="#FFFEFA" stroke="none" />
+<text x="22" y="35" font-size="18" fill="#465D76" font-weight="700" text-anchor="start">DEMO</text>
+<path d="M94,16 L94,40" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="114" y="35" font-size="21" fill="#263645" font-weight="600" text-anchor="start">工艺参数</text>
+<rect x="765" y="13" width="110" height="30" rx="15" fill="#EAEDEF" stroke="none" />
+<circle cx="780" cy="28" r="4" fill="#74818A"/>
+<text x="793" y="34" font-size="14" fill="#74818A" font-weight="500" text-anchor="start">手动模式</text>
+<text x="990" y="34" font-size="16" fill="#687680" font-weight="400" text-anchor="end">09:41</text>
+<path d="M0,56 L1024,56" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="1" y="544" width="1022" height="55" rx="0" fill="#FFFEFA" stroke="none" />
+<path d="M0,544 L1024,544" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="52" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="85" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">首页</text>
+<rect x="250" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="283" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">生产</text>
+<rect x="448" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="481" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">调试</text>
+<rect x="614" y="550" width="190" height="42" rx="6" fill="#E8EDF1" stroke="none" />
+<rect x="646" y="562" width="15" height="15" rx="3" fill="none" stroke="#465D76" />
+<text x="679" y="578" font-size="17" fill="#465D76" font-weight="600" text-anchor="start">参数</text>
+<rect x="844" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="877" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">设备功能</text>
+<rect x="16" y="74" width="204" height="52" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="16" y="72" width="204" height="52" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M24,74 L212,74" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="118.0" y="104.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">定位参数</text>
+<rect x="16" y="138" width="204" height="52" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="16" y="136" width="204" height="52" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M24,138 L212,138" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="118.0" y="168.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">动作时间</text>
+<rect x="16" y="202" width="204" height="52" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="16" y="200" width="204" height="52" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M24,202 L212,202" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="118.0" y="232.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">产品规格</text>
+<rect x="240" y="74" width="378" height="128" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="240" y="72" width="378" height="128" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="260" y="102" font-size="17" fill="#263645" font-weight="600" text-anchor="start">接近位置</text>
+<text x="260" y="151" font-size="32" fill="#263645" font-weight="600" text-anchor="start">120.00</text>
+<text x="420" y="151" font-size="15" fill="#687680" font-weight="400" text-anchor="start">mm</text>
+<text x="260" y="180" font-size="13" fill="#687680" font-weight="400" text-anchor="start">示例值 · 编辑需权限</text>
+<rect x="540" y="94" width="56" height="36" rx="5" fill="#F1F4F5" stroke="#D9DFDF" />
+<text x="568" y="118" font-size="14" fill="#465D76" font-weight="400" text-anchor="middle">编辑</text>
+<rect x="630" y="74" width="378" height="128" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="630" y="72" width="378" height="128" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="650" y="102" font-size="17" fill="#263645" font-weight="600" text-anchor="start">工作位置</text>
+<text x="650" y="151" font-size="32" fill="#263645" font-weight="600" text-anchor="start">150.00</text>
+<text x="810" y="151" font-size="15" fill="#687680" font-weight="400" text-anchor="start">mm</text>
+<text x="650" y="180" font-size="13" fill="#687680" font-weight="400" text-anchor="start">示例值 · 编辑需权限</text>
+<rect x="930" y="94" width="56" height="36" rx="5" fill="#F1F4F5" stroke="#D9DFDF" />
+<text x="958" y="118" font-size="14" fill="#465D76" font-weight="400" text-anchor="middle">编辑</text>
+<rect x="240" y="218" width="378" height="128" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="240" y="216" width="378" height="128" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="260" y="246" font-size="17" fill="#263645" font-weight="600" text-anchor="start">运动速度</text>
+<text x="260" y="295" font-size="32" fill="#263645" font-weight="600" text-anchor="start">20.0</text>
+<text x="420" y="295" font-size="15" fill="#687680" font-weight="400" text-anchor="start">mm/s</text>
+<text x="260" y="324" font-size="13" fill="#687680" font-weight="400" text-anchor="start">示例值 · 编辑需权限</text>
+<rect x="540" y="238" width="56" height="36" rx="5" fill="#F1F4F5" stroke="#D9DFDF" />
+<text x="568" y="262" font-size="14" fill="#465D76" font-weight="400" text-anchor="middle">编辑</text>
+<rect x="630" y="218" width="378" height="128" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="630" y="216" width="378" height="128" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="650" y="246" font-size="17" fill="#263645" font-weight="600" text-anchor="start">加速时间</text>
+<text x="650" y="295" font-size="32" fill="#263645" font-weight="600" text-anchor="start">0.30</text>
+<text x="810" y="295" font-size="15" fill="#687680" font-weight="400" text-anchor="start">s</text>
+<text x="650" y="324" font-size="13" fill="#687680" font-weight="400" text-anchor="start">示例值 · 编辑需权限</text>
+<rect x="930" y="238" width="56" height="36" rx="5" fill="#F1F4F5" stroke="#D9DFDF" />
+<text x="958" y="262" font-size="14" fill="#465D76" font-weight="400" text-anchor="middle">编辑</text>
+<text x="242" y="390" font-size="14" fill="#687680" font-weight="400" text-anchor="start">参数保持正常大小，页面下方保留留白。</text>
+<rect x="240" y="438" width="188" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="240" y="436" width="188" height="48" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M248,438 L420,438" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="334.0" y="466.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">保存参数</text>
+<rect x="440" y="438" width="188" height="48" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="440" y="436" width="188" height="48" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M448,438 L620,438" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="534.0" y="466.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">恢复显示值</text>
+</g>
+<g transform="translate(1080,756)">
+<rect x="0" y="0" width="1024" height="600" rx="10" fill="#F3F1EB" stroke="#CDD5D8" />
+<rect x="1" y="1" width="1022" height="55" rx="10" fill="#FFFEFA" stroke="none" />
+<text x="22" y="35" font-size="18" fill="#465D76" font-weight="700" text-anchor="start">DEMO</text>
+<path d="M94,16 L94,40" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="114" y="35" font-size="21" fill="#263645" font-weight="600" text-anchor="start">设备视图</text>
+<rect x="765" y="13" width="110" height="30" rx="15" fill="#EAEDEF" stroke="none" />
+<circle cx="780" cy="28" r="4" fill="#74818A"/>
+<text x="793" y="34" font-size="14" fill="#74818A" font-weight="500" text-anchor="start">手动模式</text>
+<text x="990" y="34" font-size="16" fill="#687680" font-weight="400" text-anchor="end">09:41</text>
+<path d="M0,56 L1024,56" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="1" y="544" width="1022" height="55" rx="0" fill="#FFFEFA" stroke="none" />
+<path d="M0,544 L1024,544" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<rect x="52" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="85" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">首页</text>
+<rect x="250" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="283" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">生产</text>
+<rect x="448" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="481" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">调试</text>
+<rect x="646" y="562" width="15" height="15" rx="3" fill="none" stroke="#687680" />
+<text x="679" y="578" font-size="17" fill="#687680" font-weight="400" text-anchor="start">参数</text>
+<rect x="812" y="550" width="190" height="42" rx="6" fill="#E8EDF1" stroke="none" />
+<rect x="844" y="562" width="15" height="15" rx="3" fill="none" stroke="#465D76" />
+<text x="877" y="578" font-size="17" fill="#465D76" font-weight="600" text-anchor="start">设备功能</text>
+<rect x="16" y="74" width="656" height="366" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="16" y="72" width="656" height="366" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="36" y="103" font-size="18" fill="#263645" font-weight="600" text-anchor="start">执行区总览</text>
+<rect x="370" y="86" width="84" height="34" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="370" y="84" width="84" height="34" rx="6" fill="#465D76" stroke="#465D76" />
+<path d="M378,86 L446,86" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="412.0" y="107.0" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">总览</text>
+<rect x="466" y="86" width="84" height="34" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="466" y="84" width="84" height="34" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M474,86 L542,86" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="508.0" y="107.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">执行区</text>
+<rect x="562" y="86" width="84" height="34" rx="8" fill="#CED4D7" stroke="none" />
+<rect x="562" y="84" width="84" height="34" rx="6" fill="#F7F8F6" stroke="#D5DCDE" />
+<path d="M570,86 L638,86" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.3"/>
+<text x="604.0" y="107.0" font-size="17" fill="#465D76" font-weight="600" text-anchor="middle">滑轨</text>
+<ellipse cx="350" cy="356" rx="235" ry="32" fill="#263645" opacity="0.08"/>
+<polygon points="94,330 480,330 590,250 204,250" fill="#C8D2D5" opacity="0.35" stroke="#8B9CA5" stroke-width="1"/>
+<path d="M120,338 L120,214" fill="none" stroke="#C6CED1" stroke-width="1.5" stroke-opacity="0.45" stroke-width="9"/>
+<path d="M525,292 L525,160" fill="none" stroke="#C6CED1" stroke-width="1.5" stroke-opacity="0.45" stroke-width="9"/>
+<path d="M224,264 L224,144" fill="none" stroke="#C6CED1" stroke-width="1.5" stroke-opacity="0.45" stroke-width="9"/>
+<polygon points="155,308 475,308 535,278.0 215,278.0" fill="#D4DEE2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="155,308 475,308 475,321 155,321" fill="#A4B5BE" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="475,308 535,278.0 535,291.0 475,321" fill="#81939F" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="186,270 506,270 518,264.0 198,264.0" fill="#D4DEE2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="186,270 506,270 506,278 186,278" fill="#BECBD2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="506,270 518,264.0 518,272.0 506,278" fill="#81939F" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="304,285 378,285 426,261.0 352,261.0" fill="#D4DEE2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="304,285 378,285 378,319 304,319" fill="#445866" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="378,285 426,261.0 426,295.0 378,319" fill="#81939F" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="138,237 226,237 260,220.0 172,220.0" fill="#D4DEE2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="138,237 226,237 226,285 138,285" fill="#A7B6BF" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="226,237 260,220.0 260,268.0 226,285" fill="#81939F" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="458,237 546,237 580,220.0 492,220.0" fill="#D4DEE2" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="458,237 546,237 546,285 458,285" fill="#A7B6BF" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<polygon points="546,237 580,220.0 580,268.0 546,285" fill="#81939F" opacity="1" stroke="#8B9CA5" stroke-width="1"/>
+<rect x="226" y="251" width="62" height="12" rx="2" fill="#D7DFE3" stroke="#9AAAB4" />
+<rect x="396" y="251" width="62" height="12" rx="2" fill="#D7DFE3" stroke="#9AAAB4" />
+<rect x="284" y="240" width="14" height="45" rx="2" fill="#465D76" stroke="none" />
+<rect x="388" y="240" width="14" height="45" rx="2" fill="#465D76" stroke="none" />
+<circle cx="294" cy="233" r="7" fill="#39775D"/>
+<circle cx="392" cy="233" r="7" fill="#94631D"/>
+<path d="M294,226 L246,170" fill="none" stroke="#39775D" stroke-width="1.5" />
+<text x="153" y="160" font-size="15" fill="#39775D" font-weight="600" text-anchor="start">A · 输入已确认</text>
+<path d="M392,226 L432,170" fill="none" stroke="#94631D" stroke-width="1.5" />
+<text x="399" y="160" font-size="15" fill="#94631D" font-weight="600" text-anchor="start">B · 等待到位</text>
+<text x="36" y="406" font-size="13" fill="#687680" font-weight="400" text-anchor="start">虚构几何示意 / 非实际模型 / 无实时信号</text>
+<rect x="688" y="74" width="320" height="366" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="688" y="72" width="320" height="366" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="708" y="105" font-size="19" fill="#263645" font-weight="600" text-anchor="start">B · 横移执行件</text>
+<rect x="708" y="124" width="164" height="30" rx="15" fill="#F7EEDD" stroke="none" />
+<circle cx="723" cy="139" r="4" fill="#94631D"/>
+<text x="736" y="145" font-size="14" fill="#94631D" font-weight="500" text-anchor="start">等待输入确认</text>
+<text x="708" y="190" font-size="15" fill="#687680" font-weight="400" text-anchor="start">输出方向</text>
+<text x="986" y="190" font-size="17" fill="#263645" font-weight="500" text-anchor="end">向产品侧</text>
+<path d="M708,202 L986,202" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="708" y="232" font-size="15" fill="#687680" font-weight="400" text-anchor="start">原位输入</text>
+<text x="986" y="232" font-size="17" fill="#263645" font-weight="500" text-anchor="end">0</text>
+<path d="M708,244 L986,244" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="708" y="274" font-size="15" fill="#687680" font-weight="400" text-anchor="start">工作位输入</text>
+<text x="986" y="274" font-size="17" fill="#263645" font-weight="500" text-anchor="end">0</text>
+<path d="M708,286 L986,286" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="708" y="316" font-size="15" fill="#687680" font-weight="400" text-anchor="start">等待时长</text>
+<text x="986" y="316" font-size="17" fill="#263645" font-weight="500" text-anchor="end">0.8 s</text>
+<path d="M708,328 L986,328" fill="none" stroke="#D9DFDF" stroke-width="1.5" />
+<text x="708" y="374" font-size="14" fill="#687680" font-weight="400" text-anchor="start">估算行程</text>
+<rect x="708" y="388" width="278" height="7" rx="3" fill="#E2E7E6" stroke="none" />
+<rect x="708" y="388" width="215" height="7" rx="3" fill="#94631D" stroke="none" />
+<text x="708" y="421" font-size="14" fill="#94631D" font-weight="400" text-anchor="start">输入确认前，不判定到位。</text>
+<rect x="16" y="454" width="322" height="76" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="16" y="452" width="322" height="76" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<circle cx="37" cy="477" r="5" fill="#39775D"/>
+<text x="52" y="483" font-size="17" fill="#263645" font-weight="600" text-anchor="start">左分支</text>
+<text x="34" y="512" font-size="14" fill="#687680" font-weight="400" text-anchor="start">夹紧已确认 · 等待下步</text>
+<rect x="350" y="454" width="322" height="76" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="350" y="452" width="322" height="76" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<circle cx="371" cy="477" r="5" fill="#94631D"/>
+<text x="386" y="483" font-size="17" fill="#263645" font-weight="600" text-anchor="start">右分支</text>
+<text x="368" y="512" font-size="14" fill="#687680" font-weight="400" text-anchor="start">横移中 · 等待工作位</text>
+<rect x="688" y="454" width="320" height="76" rx="8" fill="#E3E5E1" stroke="none" />
+<rect x="688" y="452" width="320" height="76" rx="8" fill="#FFFEFA" stroke="#D9DFDF" />
+<text x="708" y="481" font-size="17" fill="#263645" font-weight="600" text-anchor="start">产品滑轨</text>
+<text x="708" y="511" font-size="14" fill="#687680" font-weight="400" text-anchor="start">产品存在 · 定位等待</text>
+</g>
+<text x="32" y="1390" font-size="15" fill="#687680" font-weight="400" text-anchor="start">参考画布 1024 × 600  |  所有名称、数值与模型均为虚构  |  实际绑定与效果需在自己的工程中验证</text>
+</svg>

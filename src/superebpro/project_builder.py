@@ -11,14 +11,15 @@ COMMON={'id','type','rect'}
 TEXT={'font_size','text_color','align','bold'}
 COLORS={'fill_color','border_color','text_color','bg_color','off_color','on_color','header_bg_color','grid_color'}
 FIELDS={
+    'native_display':{'source_window','source_index','font_size','font_name','text_color'},
     'rectangle':{'fill_color','border_color','filled','line_width','corner_radius'},
     'text':TEXT|{'text','font_name','bg_color'},
     'numeric_display':{'address','data_format','int_digits','frac_digits','font_size','text_color','bg_color','flat','bold','align','leading_zero'},
     'numeric_input':{'address','data_format','int_digits','frac_digits','low_limit','high_limit','font_size','text_color','bg_color','flat','bold','align','leading_zero'},
-    'word_set':TEXT|{'address','value','label','bg_color'},
-    'bit_switch':TEXT|{'address','style','off_text','on_text','off_color','on_color'},
-    'bit_lamp':TEXT|{'address','off_text','on_text','off_color','on_color'},
-    'navigation':TEXT|{'target_window','label','bg_color'},
+    'word_set':TEXT|{'address','value','label','bg_color','skin','corner_radius','border_color'},
+    'bit_switch':TEXT|{'address','style','off_text','on_text','off_color','on_color','skin','corner_radius','border_color'},
+    'bit_lamp':TEXT|{'address','off_text','on_text','off_color','on_color','skin','corner_radius','border_color'},
+    'navigation':TEXT|{'target_window','label','bg_color','skin','corner_radius','border_color'},
     'alarm_display':{'bg_color','header_bg_color','text_color','grid_color','message_chars'},
 }
 METHODS={'rectangle':'add_rect','text':'add_text','numeric_display':'add_numeric_display','numeric_input':'add_numeric_input','word_set':'add_word_set','bit_switch':'add_bit_switch','bit_lamp':'add_bit_lamp','navigation':'add_function_key'}
@@ -95,6 +96,15 @@ def _snapshot(doc):
 def _widget(item, width, height, available,doc):
     if not isinstance(item,dict) or item.get('type') not in FIELDS:raise ValueError('Unknown widget type')
     kind=item['type'];keys(item,COMMON|FIELDS[kind],'widget');text(item.get('id'),'widget id');rect(item.get('rect'),width,height)
+    if kind=='native_display':
+        integer(item.get('source_window'),0,doc.sec1.win_slots-1,'source_window')
+        source=doc.get_window(item['source_window'])
+        if source is None:raise ValueError('Display source window missing')
+        integer(item.get('source_index'),0,len(source.all_objects)-1,'source_index')
+        obj=source.all_objects[item['source_index']]
+        if getattr(obj,'part_type',None) not in (22,30,32) or getattr(obj,'_raw_payload',None) is not None or getattr(obj,'is_wtk_object',False):
+            raise ValueError('Native copy requires a parsed read-only display or picture')
+        if getattr(obj,'use_label_lib',False):raise ValueError('Native display label library is not exposed')
     for k in COLORS&item.keys():color(item[k])
     for k in ('text','label','off_text','on_text','font_name'):
         if k in item:text(item[k],k)
@@ -107,6 +117,8 @@ def _widget(item, width, height, available,doc):
     for k,lo,hi in [('font_size',8,72),('align',0,2),('line_width',1,8),('corner_radius',0,80),('int_digits',1,10),('frac_digits',0,6)]:
         if k in item:integer(item[k],lo,hi,k)
     if 'style' in item and item['style']!=4:raise ValueError('Only toggle bit-switch style 4 is exposed')
+    if 'skin' in item and item['skin'] not in SKINS:raise ValueError('skin must be one of '+', '.join(sorted(SKINS)))
+    if kind in SKINNED and item.get('skin','default')=='default' and ({'corner_radius','border_color'}&item.keys()):raise ValueError('corner_radius/border_color require skin="flat"')
     if 'data_format' in item and (type(item['data_format']) is not int or item['data_format'] not in (6,7,8,9,10)):raise ValueError('Unsupported numeric format')
     for k in ('value','low_limit','high_limit'):
         if k in item and (type(item[k]) not in (int,float) or not -2147483648<=item[k]<=4294967295):raise ValueError('Invalid numeric value')
@@ -115,9 +127,42 @@ def _widget(item, width, height, available,doc):
         integer(item.get('target_window'),10,49,'target_window')
         if item['target_window'] not in available:raise ValueError('Navigation target does not exist')
 
+SKINS={'default','flat'}
+SKINNED={'bit_lamp','bit_switch','word_set','navigation'}
+#: toolkit defaults, used when the spec omits a colour (mirrors emtp_toolkit.builder)
+_SKIN_DEFAULTS={'bit_lamp':('#A0A0A0','#00FF00'),'bit_switch':('#4682B4','#00FF00'),'word_set':('#3C6EAF',None),'navigation':('#2D5F9B',None)}
+
+def _flat_skin(win,item,args):
+    """Replace the system picture group (glossy lamp/button) with flat rounded
+    rectangles rendered from the spec colours. State count stays 2 as bound by
+    the toolkit; single-colour controls repeat the colour for both states."""
+    from emtp_toolkit.skins import register_flat_skin
+    kind=item['type'];l,t,r,b=item['rect']
+    off_d,on_d=_SKIN_DEFAULTS[kind]
+    if kind in ('bit_lamp','bit_switch'):off,on=args.get('off_color',off_d),args.get('on_color',on_d)
+    else:off=on=args.get('bg_color',off_d)
+    radius=args.pop('corner_radius',6);border=args.pop('border_color',None)
+    states=[{'fill_color':c,'border_color':border or c,'border_width':1,'corner_radius':radius} for c in (off,on)]
+    return register_flat_skin(win.project.doc,r-l+1,b-t+1,states=states,group_prefix='SEBP_FLAT')
+
 def _build_widget(win,item):
     args={k:v for k,v in item.items() if k not in COMMON}
     kind=item['type'];box=tuple(item['rect'])
+    if kind=='native_display':
+        import copy
+        source=win.project.doc.get_window(item['source_window']).all_objects[item['source_index']]
+        obj=copy.deepcopy(source)
+        obj.rect=box
+        for label in obj.base.state_labels:
+            if 'font_name' in item:label.font_name=item['font_name']
+            if 'font_size' in item:label.font_size=item['font_size']
+            if 'text_color' in item:label.text_color=color(item['text_color'])
+        if {'font_name','font_size'} & item.keys():obj._recompute_label_positions()
+        # All bindings, formats, limits, conditions and resource references
+        # remain a deep copy; no address or action mutation is exposed.
+        win.add(obj)
+        return
+    if kind in SKINNED and args.pop('skin','default')=='flat':args['picture_group']=_flat_skin(win,item,args)
     if kind=='alarm_display':
         if win.project.doc.archive_version!=492 or win.project.doc.local_hmi_name!='Local HMI':raise ValueError('Alarm profile needs official archive 492 template with Local HMI')
         from .alarm_profile import make
@@ -184,9 +229,15 @@ def _run(source,spec_path,output,mode):
     if dst.exists():raise FileExistsError(dst)
     if dst.suffix.lower()!=src.suffix.lower():raise ValueError('Retain source project extension')
     specfile=absolute(spec_path);specbytes=specfile.read_bytes();spec=read(specfile)
-    keys(spec,{'schema','project_title','startup_window','pages','changes','subsystems'},'spec')
+    keys(spec,{'schema','project_title','startup_window','pages','changes','subsystems','hardware_model'},'spec')
     if spec.get('schema')!='superebpro.project.v1':raise ValueError('Unsupported project spec schema')
     src,data,doc,meta=_load(str(src));before=_snapshot(doc);width,height=doc.screen_resolution
+    if 'hardware_model' in spec:
+        # Qualified same-resolution cMT template route. No guessed resource resizing.
+        # Model IDs come from official captures: cMT3072=77, cMT2109X2(V2)=174.
+        if mode!='generate' or (doc.sec5.model_id,spec['hardware_model'],width,height)!=(77,174,1024,600):
+            raise ValueError('Hardware override only supports generating cMT2109X2(V2) from the official 1024x600 cMT template')
+        doc.set_hardware_model(174,width=1024,height=600,resize_base_windows=False)
     pages=spec.get('pages',[]);changes=spec.get('changes',[])
     if not isinstance(pages,list) or not isinstance(changes,list) or len(pages)>40 or len(changes)>2000 or not(pages or changes or spec.get('subsystems')):raise ValueError('Specify pages, changes, or subsystems')
     from . import project_subsystems

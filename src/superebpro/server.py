@@ -69,9 +69,9 @@ def ebpro_apply(plan_path:str)->dict[str,Any]:
     """Execute a previously reviewed plan; check source hashes, align, read back exact bodies and save. Stops on partial failure."""
     return core.worker('apply',dict(plan_path=plan_path),600)
 @mcp.tool(annotations=WRITE)
-def ebpro_compile(project:str,output:str)->dict[str,Any]:
-    """Compile through the official local EBPro, rebuilding fonts; require fresh output and zero errors."""
-    return core.worker('compile_project',dict(project=project,output=output),600)
+def ebpro_compile(project:str,output:str,auto_open:bool=False)->dict[str,Any]:
+    """Compile through the official local EBPro, rebuilding fonts; require fresh output and zero errors. auto_open opens the exact project first."""
+    return core.worker('compile_project',dict(project=project,output=output,auto_open=auto_open),900)
 @mcp.tool(annotations=WRITE)
 def ebpro_simulate(project:str)->dict[str,Any]:
     """Request offline simulation through the bound EBPro; no online simulation or download."""
@@ -115,6 +115,59 @@ def ebpro_project_edit(project:str,spec_path:str,output:str)->dict[str,Any]:
 def ebpro_project_scan(project:str,window:int|None=None)->dict[str,Any]:
     """Losslessly parse a complete project and list page/object indices, editable fields, addresses and subsystem summary. Optional page filter; opaque data remains protected."""
     return core.worker('project_scan',dict(project=project,window=window),300)
+
+@mcp.tool(annotations=WRITE)
+def ebpro_project_restyle_plan(project:str,spec_path:str,output:str)->dict[str,Any]:
+    """Plan existing business-page visual composition; retain every functional object and prove all nonvisual bytes unchanged. No project output.
+    Schema v2 adds units=px, page base_window, window_attrs, style.skin (flat/dot/toggle/images), and new items overlay / bound (tag or slot_from) / clock; lint errors (e.g. variable fonts) block the plan."""
+    return core.worker('project_restyle_plan',dict(project=project,spec_path=spec_path,output=output),300)
+
+@mcp.tool(annotations=WRITE)
+def ebpro_project_restyle_apply(plan_path:str,output:str)->dict[str,Any]:
+    """Recompute a reviewed appearance-only plan and write a new project. Original controls, actions, permissions and unknown fields retained."""
+    return core.worker('project_restyle_apply',dict(plan_path=plan_path,output=output),300)
+
+@mcp.tool(annotations=RO)
+def ebpro_font_check(fonts:list[str])->dict[str,Any]:
+    """Preflight font names before compile: flags variable fonts (official compile fails, e.g. Bahnschrift) and missing fonts."""
+    from . import ebpro_lint
+    return dict(findings=ebpro_lint.font_check(fonts))
+
+@mcp.tool(annotations=RO)
+def ebpro_tag_lookup(project:str,pattern:str,limit:int=200)->dict[str,Any]:
+    """Search the project's HMI tag library (regex) and show the address slot a new bound object would get (derived from existing objects)."""
+    return core.worker('tag_lookup',dict(project=project,pattern=pattern,limit=limit),300)
+
+@mcp.tool(annotations=RO)
+def ebpro_binding_audit(project:str,limit:int=500)->dict[str,Any]:
+    """List objects whose stored PLC address differs from the tag library entry (copied-page drift) or whose tag is missing."""
+    return core.worker('binding_audit',dict(project=project,limit=limit),300)
+
+@mcp.tool(annotations=WRITE)
+def ebpro_layout_build(layout_path:str,project:str,output:str)->dict[str,Any]:
+    """Build review mockups, background images, html-state skins and a restyle v2 spec from one layout JSON (see layout.py docstring). New output dir; no project change."""
+    return core.worker('layout_build',dict(layout_path=layout_path,project=project,output=output),900)
+
+@mcp.tool(annotations=WRITE)
+def ebpro_open_project(project:str,timeout:int=180)->dict[str,Any]:
+    """Open the exact project in the qualified EBPro if not already open; verifies the open path."""
+    return core.worker('open_project',dict(project=project,timeout=timeout),timeout+120)
+
+@mcp.tool(annotations=EDIT)
+def ebpro_close_project(project:str,discard_unsaved:bool=False)->dict[str,Any]:
+    """Terminate the exact project's editor and children only with explicit discard_unsaved=True. Save/verify first; unsaved UI edits will be lost."""
+    return core.worker('close_project',dict(project=project,discard_unsaved=discard_unsaved),120)
+
+@mcp.tool(annotations=WRITE)
+def ebpro_simulator_tour(project:str,output:str,steps:list[dict],start:bool=True,stop:bool=False)->dict[str,Any]:
+    """Offline simulator walk: steps [{name, click:[x,y]|null, expect_change}]; captures each step, flags clicks that changed nothing, writes contact-sheet.png."""
+    return core.worker('simulator_tour',dict(project=project,output=output,steps=steps,start=start,stop=stop),300+30*len(steps))
+
+@mcp.tool(annotations=EDIT)
+def ebpro_js_object_set(project:str,window:int,at:list[int],source_path:str,rect:list[int]|None=None,save:bool=True)->dict[str,Any]:
+    """Replace the JavaScript source (and optionally x,y,width,height) of an existing JS object through EBPro's own dialog, then save.
+    The window must be open in the editor; 'at' is a logical canvas point inside the object. EBPro stores JS source encrypted, so this is the only write route."""
+    return core.worker('js_object_set',dict(project=project,window=window,at=at,source_path=source_path,rect=rect,save=save),600)
 
 def main():mcp.run(transport='stdio')
 if __name__=='__main__':main()
