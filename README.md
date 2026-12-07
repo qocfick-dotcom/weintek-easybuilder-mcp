@@ -1,4 +1,10 @@
-# SuperEBPro MCP 0.4
+# SuperEBPro — Weintek EasyBuilder Pro MCP
+
+**威纶通 HMI 工程生成、界面改版与 JS 可视化工具 · v0.4**
+
+MCP server for Weintek EasyBuilder Pro: native HMI generation, UI restyling, JavaScript integration and offline validation.
+
+仓库：[weintek-easybuilder-mcp](https://github.com/qocfick-dotcom/weintek-easybuilder-mcp)（原名 `superebpro-mcp`）。工具品牌为 SuperEBPro；Python 包、CLI、Skill 和 MCP 配置沿用原名称，已有安装无需因仓库改名而重新配置。
 
 威纶通 EasyBuilder Pro 原生 HMI 工程工具。统一 Python 核心、CLI、stdio MCP 和 Agent Skill，覆盖离线工程生成、保留动作的 UI 改版、原生 JS 对象源码接入，以及官方编译和离线巡检。
 
@@ -57,7 +63,7 @@ Windows x64、Python 3.13。编辑器操作限定已校验的 EasyBuilder Pro **
 .\.venv\Scripts\superebpro.exe call ebpro_native_build --args-file C:\Work\build_args.json
 ```
 
-参数文件例：`{"spec_path":"C:/Tools/superebpro-mcp/examples/native_page.json","output":"C:/Work/demo-build"}`。路径必须绝对，输出目录必须不存在。见 [格式说明](skills/superebpro-mcp/references/formats.md) 与 [布局示例](examples/b_style_mockup.json)。
+参数文件例：`{"spec_path":"C:/Tools/weintek-easybuilder-mcp/examples/native_page.json","output":"C:/Work/demo-build"}`。路径必须绝对，输出目录必须不存在。见 [格式说明](skills/superebpro-mcp/references/formats.md) 与 [布局示例](examples/b_style_mockup.json)。
 
 ## 能力边界与验证
 
@@ -75,3 +81,8 @@ python scripts/check_mcp.py
 `pytest` 是开发测试依赖，需另行安装；使用已安装本库的 Python 环境。完整测试需可选 direct 依赖、Windows 字体及 Edge/Chrome。原始验证日志留在本地 `validation/`。
 
 公开内容只包含通用实现、合成测试、匿名技术经验与原创布局示意。实际工程、现场截图、点表、CAD、编译产物和凭据不随仓库发布。见 [发布范围](PUBLICATION.md) 与 [第三方说明](THIRD_PARTY_NOTICES.md)。
+
+## 相关工程工具
+
+- [SuperPLC — Siemens TIA Portal MCP](https://github.com/qocfick-dotcom/siemens-tia-portal-mcp)：西门子博图 PLC、硬件、VCI 与 HMI 工程自动化。
+- [QElectroTech MCP](https://github.com/qocfick-dotcom/qelectrotech-mcp)：电气原理图建模、布局审查、跨页关联与 PDF 导出。
